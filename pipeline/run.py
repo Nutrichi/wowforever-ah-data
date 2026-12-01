@@ -1,0 +1,220 @@
+"""One run of the WoW Forever auction house pipeline.
+
+For every auction house in EU and US: ask Blizzard whether there is a new export (If-Modified-Since), and only when
+there is, download both exports (items and commodities), write a compact summary per house and update the price
+history. Every run writes runs/last-run-dd-mm-yyyy-hh-mm.txt (Brussels time) and keeps the 5 newest, so the repository
+has activity and GitHub does not disable the schedule (Nutri, 1 December 2026).
+
+Usage: BLIZZARD_CLIENT_ID=... BLIZZARD_CLIENT_SECRET=... python3 pipeline/run.py [--out DIR] [--force]
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import gzip
+import json
+import statistics
+import sys
+import time
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from blizzard import REGIONS, Blizzard
+
+ROOT = Path(__file__).resolve().parents[1]
+STATE = ROOT / 'state' / 'state.json'
+RUNS = ROOT / 'runs'
+KEEP_RUNS = 5
+SHARDS = 32
+HOURLY_DAYS = 7
+DAILY_DAYS = 90
+MARKET_SHARE = 0.15  # market price: weighted average of the cheapest 15% of the units
+
+# Ruleset and faction per house id (Blizzard forum, November 2026; confirmed by the index on 1 December 2026).
+HOUSES = {
+    110: ('pvp', 'alliance'), 113: ('pvp', 'horde'), 116: ('pvp', 'blackwater'),
+    111: ('normal', 'alliance'), 114: ('normal', 'horde'), 117: ('normal', 'blackwater'),
+    112: ('hardcore', 'alliance'), 115: ('hardcore', 'horde'), 118: ('hardcore', 'blackwater'),
+    119: ('rp', 'alliance'), 120: ('rp', 'horde'), 121: ('rp', 'blackwater'),
+    123: ('rppvp', 'alliance'), 124: ('rppvp', 'horde'), 125: ('rppvp', 'blackwater'),
+}
+INDEX_RULESET = 2  # every ruleset lists all houses; the data per house id is the same
+
+
+def write_gz(path: Path, data) -> int:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    raw = json.dumps(data, separators=(',', ':')).encode()
+    path.write_bytes(gzip.compress(raw, mtime=0))
+    return path.stat().st_size
+
+
+def read_gz(path: Path, default):
+    try:
+        return json.loads(gzip.decompress(path.read_bytes()))
+    except (FileNotFoundError, OSError, ValueError):
+        return default
+
+
+def item_key(item: dict) -> str:
+    """Item id, plus the bonus lists for variants ("of the Bear"): '12345' or '12345:1001.1002'."""
+    bonus = item.get('bonus_lists')
+    return f"{item['id']}:{'.'.join(map(str, sorted(bonus)))}" if bonus else str(item['id'])
+
+
+def summarize(auctions: list, commodities: list) -> dict[str, list]:
+    """Per item key: [min unit price, market price, median unit price, units, listings], prices in copper."""
+    units: dict[str, list[tuple[int, int]]] = {}
+    for a in auctions:
+        buyout, qty = a.get('buyout'), a.get('quantity') or 1
+        if not buyout:
+            continue
+        units.setdefault(item_key(a['item']), []).append((buyout // qty, qty))
+    for c in commodities:
+        units.setdefault(item_key(c['item']), []).append((c['unit_price'], c['quantity']))
+    out = {}
+    for key, rows in units.items():
+        rows.sort()
+        total = sum(q for _, q in rows)
+        # market: cheapest 15% of the units (at least one listing), weighted
+        cap, acc, value = max(1, int(total * MARKET_SHARE)), 0, 0
+        for price, qty in rows:
+            take = min(qty, cap - acc)
+            value += price * take
+            acc += take
+            if acc >= cap:
+                break
+        # weighted median
+        half, run, median = total / 2, 0, rows[-1][0]
+        for price, qty in rows:
+            run += qty
+            if run >= half:
+                median = price
+                break
+        out[key] = [rows[0][0], value // acc, median, total, len(rows)]
+    return out
+
+
+def shard_of(key: str) -> int:
+    return int(key.split(':')[0]) % SHARDS
+
+
+def update_history(base: Path, summary: dict, ts: int) -> None:
+    """Hourly points for 7 days and one point per day for 90 days, split in shards by item id."""
+    hour_cut = ts - HOURLY_DAYS * 86400
+    day = ts - ts % 86400
+    day_cut = day - DAILY_DAYS * 86400
+    by_shard: dict[int, dict] = {}
+    for key, row in summary.items():
+        by_shard.setdefault(shard_of(key), {})[key] = row
+    for shard in range(SHARDS):
+        rows = by_shard.get(shard, {})
+        hourly = read_gz(base / 'hourly' / f'{shard}.json.gz', {})
+        for key, row in rows.items():
+            hourly.setdefault(key, []).append([ts, row[0], row[1], row[3]])
+        hourly = {k: [p for p in v if p[0] > hour_cut] for k, v in hourly.items()}
+        write_gz(base / 'hourly' / f'{shard}.json.gz', {k: v for k, v in hourly.items() if v})
+        # daily: [day, lowest min price, average market price, last units, scans]
+        daily = read_gz(base / 'daily' / f'{shard}.json.gz', {})
+        for key, row in rows.items():
+            pts = daily.setdefault(key, [])
+            if pts and pts[-1][0] == day:
+                d = pts[-1]
+                d[1] = min(d[1], row[0])
+                d[2] = (d[2] * d[4] + row[1]) // (d[4] + 1)
+                d[3] = row[3]
+                d[4] += 1
+            else:
+                pts.append([day, row[0], row[1], row[3], 1])
+        daily = {k: [p for p in v if p[0] > day_cut] for k, v in daily.items()}
+        write_gz(base / 'daily' / f'{shard}.json.gz', {k: v for k, v in daily.items() if v})
+
+
+def write_run_marker(now: dt.datetime, report: dict) -> None:
+    RUNS.mkdir(exist_ok=True)
+    name = f"last-run-{now:%d-%m-%Y-%H-%M}.txt"
+    (RUNS / name).write_text(json.dumps(report, indent=1) + '\n')
+    markers = sorted(RUNS.glob('last-run-*.txt'), key=lambda p: p.stat().st_mtime)
+    for old in markers[:-KEEP_RUNS]:
+        old.unlink()
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default=str(ROOT / 'out'))
+    ap.add_argument('--force', action='store_true', help='ignore Last-Modified and process every house')
+    args = ap.parse_args()
+    out = Path(args.out)
+    started = time.time()
+    now = dt.datetime.now(ZoneInfo('Europe/Brussels'))
+    state = json.loads(STATE.read_text()) if STATE.exists() else {'houses': {}}
+    api = Blizzard()
+    report = {'started': now.isoformat(timespec='seconds'), 'houses': {}, 'errors': []}
+
+    for region in REGIONS:
+        ns = f'dynamic-forever-{region}'
+        status, index, _ = api.get(region, f'/data/wow/ruleset/{INDEX_RULESET}/auctions/', ns)
+        if status != 200:
+            report['errors'].append(f'{region} index HTTP {status}')
+            continue
+        ids = [a['id'] for a in index.get('auctions', [])]
+        unknown = [i for i in ids if i not in HOUSES]
+        if unknown:
+            report['errors'].append(f'{region} unknown house ids {unknown}')
+        for hid in ids:
+            key = f'{region}-{hid}'
+            st = state['houses'].setdefault(key, {})
+            base_path = f'/data/wow/ruleset/{INDEX_RULESET}/auctions/{hid}'
+            got = {}
+            changed = False
+            for part, path in (('auctions', base_path), ('commodities', base_path + '/commodities')):
+                status, data, modified = api.get(region, path, ns, None if args.force else st.get(part))
+                got[part] = (status, data, modified)
+                changed |= status == 200
+            if not changed:
+                report['houses'][key] = 'unchanged'
+                continue
+            for part, path in (('auctions', base_path), ('commodities', base_path + '/commodities')):
+                if got[part][0] == 304:  # the other half changed: we need both halves
+                    got[part] = api.get(region, path, ns)
+            if any(got[p][0] != 200 for p in got):
+                report['errors'].append(f"{key} HTTP {[got[p][0] for p in got]}")
+                continue
+            auctions = got['auctions'][1].get('auctions', [])
+            commodities = got['commodities'][1].get('auctions', [])
+            summary = summarize(auctions, commodities)
+            ts = int(time.time())
+            ts -= ts % 3600  # one point per hour
+            ruleset, faction = HOUSES.get(hid, ('unknown', 'unknown'))
+            house_dir = out / region / str(hid)
+            size = write_gz(house_dir / 'summary.json.gz', {
+                'region': region, 'house': hid, 'ruleset': ruleset, 'faction': faction,
+                'published': got['auctions'][2], 'ts': ts,
+                'fields': ['minp', 'mkt', 'med', 'qty', 'n'], 'items': summary,
+            })
+            update_history(house_dir, summary, ts)
+            st.update(auctions=got['auctions'][2], commodities=got['commodities'][2])
+            st.update(listings=len(auctions) + len(commodities), items=len(summary), ts=ts)
+            report['houses'][key] = {'listings': st['listings'], 'items': len(summary), 'summary_bytes': size}
+
+    # meta: every house with its ruleset, faction and last update, for the app
+    meta = {'updated': int(time.time()), 'houses': []}
+    for key, st in sorted(state['houses'].items()):
+        region, hid = key.split('-')
+        ruleset, faction = HOUSES.get(int(hid), ('unknown', 'unknown'))
+        meta['houses'].append({'region': region, 'house': int(hid), 'ruleset': ruleset, 'faction': faction,
+                               'published': st.get('auctions'), 'items': st.get('items', 0),
+                               'listings': st.get('listings', 0)})
+    write_gz(out / 'meta.json.gz', meta)
+
+    STATE.parent.mkdir(exist_ok=True)
+    STATE.write_text(json.dumps(state, indent=1, sort_keys=True) + '\n')
+    report.update(requests=api.requests, seconds=round(time.time() - started, 1))
+    write_run_marker(now, report)
+    print(json.dumps({k: v for k, v in report.items() if k != 'houses'}))
+    print(sum(1 for v in report['houses'].values() if v != 'unchanged'), 'houses updated,',
+          sum(1 for v in report['houses'].values() if v == 'unchanged'), 'unchanged')
+    return 1 if report['errors'] and not any(v != 'unchanged' for v in report['houses'].values()) else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

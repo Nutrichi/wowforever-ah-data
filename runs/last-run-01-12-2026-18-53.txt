@@ -1,0 +1,158 @@
+{
+ "started": "2026-12-01T18:53:27+01:00",
+ "houses": {
+  "eu-110": {
+   "listings": 305542,
+   "items": 29646,
+   "summary_bytes": 278376
+  },
+  "eu-111": {
+   "listings": 332524,
+   "items": 32163,
+   "summary_bytes": 300003
+  },
+  "eu-112": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 163
+  },
+  "eu-113": {
+   "listings": 350465,
+   "items": 31791,
+   "summary_bytes": 299438
+  },
+  "eu-114": {
+   "listings": 312593,
+   "items": 29445,
+   "summary_bytes": 271967
+  },
+  "eu-115": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 161
+  },
+  "eu-116": {
+   "listings": 54540,
+   "items": 7699,
+   "summary_bytes": 67177
+  },
+  "eu-117": {
+   "listings": 60087,
+   "items": 8224,
+   "summary_bytes": 70732
+  },
+  "eu-118": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 166
+  },
+  "eu-119": {
+   "listings": 55379,
+   "items": 8549,
+   "summary_bytes": 72578
+  },
+  "eu-120": {
+   "listings": 33719,
+   "items": 6028,
+   "summary_bytes": 50623
+  },
+  "eu-121": {
+   "listings": 2308,
+   "items": 752,
+   "summary_bytes": 6247
+  },
+  "eu-123": {
+   "listings": 41219,
+   "items": 6897,
+   "summary_bytes": 59704
+  },
+  "eu-124": {
+   "listings": 42743,
+   "items": 6847,
+   "summary_bytes": 58677
+  },
+  "eu-125": {
+   "listings": 1896,
+   "items": 627,
+   "summary_bytes": 5418
+  },
+  "us-110": {
+   "listings": 170747,
+   "items": 22951,
+   "summary_bytes": 209014
+  },
+  "us-111": {
+   "listings": 186287,
+   "items": 24016,
+   "summary_bytes": 218116
+  },
+  "us-112": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 162
+  },
+  "us-113": {
+   "listings": 188807,
+   "items": 27239,
+   "summary_bytes": 249078
+  },
+  "us-114": {
+   "listings": 200146,
+   "items": 25290,
+   "summary_bytes": 229663
+  },
+  "us-115": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 161
+  },
+  "us-116": {
+   "listings": 24913,
+   "items": 4707,
+   "summary_bytes": 39651
+  },
+  "us-117": {
+   "listings": 31321,
+   "items": 5523,
+   "summary_bytes": 46471
+  },
+  "us-118": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 166
+  },
+  "us-119": {
+   "listings": 50909,
+   "items": 8970,
+   "summary_bytes": 75324
+  },
+  "us-120": {
+   "listings": 40964,
+   "items": 7056,
+   "summary_bytes": 58444
+  },
+  "us-121": {
+   "listings": 2652,
+   "items": 836,
+   "summary_bytes": 6965
+  },
+  "us-123": {
+   "listings": 47267,
+   "items": 8159,
+   "summary_bytes": 68899
+  },
+  "us-124": {
+   "listings": 51589,
+   "items": 9278,
+   "summary_bytes": 77655
+  },
+  "us-125": {
+   "listings": 3063,
+   "items": 1034,
+   "summary_bytes": 8957
+  }
+ },
+ "errors": [],
+ "requests": 62,
+ "seconds": 42.4
+}

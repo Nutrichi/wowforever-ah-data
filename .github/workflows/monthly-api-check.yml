@@ -1,0 +1,33 @@
+name: monthly-api-check
+
+# Once a month (and on demand): does the WoW Forever API still look the way the pipeline expects?
+# Opens an issue when it does not (Nutri, 1 December 2026).
+on:
+  schedule:
+    - cron: '0 9 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check
+        id: check
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+        run: cd pipeline && python check_api.py | tee ../check.json
+      - name: Open an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Monthly API check failed $(date -u +%Y-%m-%d)" --body "$(printf '```json\n%s\n```\n' "$(cat check.json)")"
