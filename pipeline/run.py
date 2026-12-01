@@ -22,9 +22,11 @@ from zoneinfo import ZoneInfo
 
 from blizzard import REGIONS, Blizzard
 from cloudkit import CloudKit, CloudKitError
+from items import fetch_items, lookup_missing, static_version
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / 'state' / 'state.json'
+ITEM_FALLBACK = ROOT / 'state' / 'item-fallback.json'  # names of items the Forever namespace does not know
 RUNS = ROOT / 'runs'
 KEEP_RUNS = 5
 SHARDS = 32
@@ -141,6 +143,42 @@ def merged(base: Path, kind: str) -> bytes:
     return gzip.compress(json.dumps(data, separators=(',', ':')).encode(), mtime=0)
 
 
+def update_items(api: Blizzard, out: Path, state: dict, now: dt.datetime, report: dict) -> None:
+    """Item list for the app (out/items.json.gz). Once a day: is there a new static build? Then fetch the whole list
+    again (about 18 requests). Every run: names for item ids on the auction house that the list does not know yet."""
+    info = state.setdefault('items', {})
+    path = out / 'items.json.gz'
+    data = read_gz(path, None)
+    changed = False
+    cache = json.loads(ITEM_FALLBACK.read_text()) if ITEM_FALLBACK.exists() else {}
+    today = now.strftime('%Y-%m-%d')
+    if data is None or info.get('checked') != today:
+        version = static_version(api)
+        info['checked'] = today
+        if data is None or (version and version != data.get('version')):
+            data = fetch_items(api)
+            changed = True
+            if data['version'] != info.get('version'):
+                cache = {k: v for k, v in cache.items() if v}  # unknown items get another chance after a patch
+            info['version'] = data['version']
+    ids = set()
+    for summary in out.glob('*/*/summary.json.gz'):
+        ids |= {k.split(':')[0] for k in read_gz(summary, {}).get('items', {})}
+    missing = sorted(i for i in ids if i not in data['items'])
+    looked = lookup_missing(api, missing, cache)
+    for i in missing:
+        if cache.get(i):
+            data['items'][i] = cache[i]
+            changed = True
+    if looked:
+        ITEM_FALLBACK.write_text(json.dumps(cache, sort_keys=True, separators=(',', ':')) + '\n')
+    if changed:
+        write_gz(path, data)
+        info['rev'] = info.get('rev', 0) + 1
+    report['items'] = {'count': len(data['items']), 'version': data['version'], 'lookups': looked,
+                       'unknown': sum(1 for i in missing if not cache.get(i))}
+
+
 def publish_cloudkit(out: Path, state: dict, report: dict) -> None:
     """Upload every house whose newest data is not yet in CloudKit, plus the meta record (Nutri, 1 December 2026).
 
@@ -172,6 +210,12 @@ def publish_cloudkit(out: Path, state: dict, report: dict) -> None:
                 ck.save(records)
                 for key in changed:
                     state['houses'][key]['ck_rev'] = state['houses'][key]['rev']
+            items = state.get('items', {})
+            if items.get('rev') and items.get('ck_rev') != items['rev']:
+                ck.save([{'recordType': 'Meta', 'recordName': 'items', 'fields': {
+                    'updated': int(time.time()), 'itemsRev': items['rev'], 'itemsVersion': items.get('version') or '',
+                    'items': ck.upload_asset('Meta', 'items', 'items', (out / 'items.json.gz').read_bytes())}}])
+                items['ck_rev'] = items['rev']
             report['cloudkit'] = {'env': ck.env, 'records': len(records), 'requests': ck.requests}
     except (CloudKitError, OSError, KeyError) as e:
         report['errors'].append(f'cloudkit: {e}')
@@ -243,6 +287,11 @@ def main() -> int:
             st.update(auctions=got['auctions'][2], commodities=got['commodities'][2])
             st.update(listings=len(auctions) + len(commodities), items=len(summary), ts=ts, rev=st.get('rev', 0) + 1)
             report['houses'][key] = {'listings': st['listings'], 'items': len(summary), 'summary_bytes': size}
+
+    try:
+        update_items(api, out, state, now, report)
+    except (RuntimeError, OSError, ValueError, KeyError) as e:
+        report['errors'].append(f'items: {e}')
 
     # meta: every house with its ruleset, faction and last update, for the app
     meta = {'updated': int(time.time()), 'houses': []}

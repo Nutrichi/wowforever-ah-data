@@ -45,6 +45,9 @@ DEFINE SCHEMA
         updated         INT64,
         config          STRING,
         houses          ASSET,
+        items           ASSET,
+        itemsRev        INT64,
+        itemsVersion    STRING,
         GRANT WRITE TO "_creator",
         GRANT CREATE TO "_icloud",
         GRANT READ TO "_world"
@@ -93,7 +96,7 @@ DEFINE SCHEMA
 
     RECORD TYPE Feedback (
         "___createTime" TIMESTAMP SORTABLE,
-        "___createdBy"  REFERENCE,
+        "___createdBy"  REFERENCE QUERYABLE,
         "___etag"       STRING,
         "___modTime"    TIMESTAMP QUERYABLE,
         "___modifiedBy" REFERENCE,
