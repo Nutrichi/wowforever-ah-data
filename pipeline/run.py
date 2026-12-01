@@ -21,6 +21,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from blizzard import REGIONS, Blizzard
+from alerts import check_alerts
 from cloudkit import CloudKit, CloudKitError
 from items import fetch_items, lookup_missing, static_version
 
@@ -216,6 +217,7 @@ def publish_cloudkit(out: Path, state: dict, report: dict) -> None:
                     'updated': int(time.time()), 'itemsRev': items['rev'], 'itemsVersion': items.get('version') or '',
                     'items': ck.upload_asset('Meta', 'items', 'items', (out / 'items.json.gz').read_bytes())}}])
                 items['ck_rev'] = items['rev']
+            report['alerts'] = check_alerts(ck, out, state, changed, lambda p: read_gz(p, {}))
             report['cloudkit'] = {'env': ck.env, 'records': len(records), 'requests': ck.requests}
     except (CloudKitError, OSError, KeyError) as e:
         report['errors'].append(f'cloudkit: {e}')

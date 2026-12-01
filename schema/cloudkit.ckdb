@@ -65,13 +65,17 @@ DEFINE SCHEMA
         itemName        STRING,
         region          STRING QUERYABLE,
         house           INT64 QUERYABLE,
+        ruleset         STRING,
+        faction         STRING,
         price           INT64,
         direction       STRING,
         active          INT64 QUERYABLE,
+        expires         INT64 QUERYABLE,
         language        STRING,
         lastHit         INT64,
-        GRANT READ, WRITE TO "_creator",
-        GRANT CREATE TO "_icloud"
+        GRANT WRITE TO "_creator",
+        GRANT CREATE TO "_icloud",
+        GRANT READ TO "_world"
     );
 
     RECORD TYPE Hit (
@@ -88,6 +92,8 @@ DEFINE SCHEMA
         region          STRING,
         house           INT64,
         price           INT64,
+        title           STRING,
+        text            STRING,
         ts              INT64 QUERYABLE SORTABLE,
         GRANT WRITE TO "_creator",
         GRANT CREATE TO "_icloud",
