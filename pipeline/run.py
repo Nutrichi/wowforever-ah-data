@@ -13,6 +13,7 @@ import argparse
 import datetime as dt
 import gzip
 import json
+import os
 import statistics
 import sys
 import time
@@ -20,6 +21,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from blizzard import REGIONS, Blizzard
+from cloudkit import CloudKit, CloudKitError
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / 'state' / 'state.json'
@@ -39,6 +41,8 @@ HOUSES = {
     123: ('rppvp', 'alliance'), 124: ('rppvp', 'horde'), 125: ('rppvp', 'blackwater'),
 }
 INDEX_RULESET = 2  # every ruleset lists all houses; the data per house id is the same
+# Remote configuration for the app, in the Meta record. 'enabled': False shows a maintenance message (kill switch).
+CONFIG = {'enabled': True, 'message': None, 'minAppVersion': '1.0'}
 
 
 def write_gz(path: Path, data) -> int:
@@ -129,6 +133,50 @@ def update_history(base: Path, summary: dict, ts: int) -> None:
         write_gz(base / 'daily' / f'{shard}.json.gz', {k: v for k, v in daily.items() if v})
 
 
+def merged(base: Path, kind: str) -> bytes:
+    """All shards of one history kind of a house in one gzip file (one CloudKit asset per house)."""
+    data = {}
+    for shard in range(SHARDS):
+        data.update(read_gz(base / kind / f'{shard}.json.gz', {}))
+    return gzip.compress(json.dumps(data, separators=(',', ':')).encode(), mtime=0)
+
+
+def publish_cloudkit(out: Path, state: dict, report: dict) -> None:
+    """Upload every house whose newest data is not yet in CloudKit, plus the meta record (Nutri, 1 December 2026).
+
+    state['houses'][key]['ck_rev'] holds the revision that CloudKit has (rev goes up with every update); a failed upload is retried on the next run.
+    """
+    if not os.environ.get('CLOUDKIT_KEY_ID'):
+        report['cloudkit'] = 'skipped (no key)'
+        return
+    changed = [k for k, st in sorted(state['houses'].items()) if st.get('rev') and st.get('ck_rev') != st['rev']]
+    try:
+        with CloudKit() as ck:
+            records = []
+            for key in changed:
+                region, hid = key.split('-')
+                base = out / region / hid
+                st = state['houses'][key]
+                ruleset, faction = HOUSES.get(int(hid), ('unknown', 'unknown'))
+                fields = {'region': region, 'house': int(hid), 'ruleset': ruleset, 'faction': faction,
+                          'ts': st['ts'], 'published': st.get('auctions') or '', 'items': st['items'],
+                          'listings': st['listings']}
+                fields['summary'] = ck.upload_asset('House', key, 'summary', (base / 'summary.json.gz').read_bytes())
+                fields['hourly'] = ck.upload_asset('House', key, 'hourly', merged(base, 'hourly'))
+                fields['daily'] = ck.upload_asset('House', key, 'daily', merged(base, 'daily'))
+                records.append({'recordType': 'House', 'recordName': key, 'fields': fields})
+            if records:
+                meta = {'updated': int(time.time()), 'config': json.dumps(CONFIG),
+                        'houses': ck.upload_asset('Meta', 'meta', 'houses', (out / 'meta.json.gz').read_bytes())}
+                records.append({'recordType': 'Meta', 'recordName': 'meta', 'fields': meta})
+                ck.save(records)
+                for key in changed:
+                    state['houses'][key]['ck_rev'] = state['houses'][key]['rev']
+            report['cloudkit'] = {'env': ck.env, 'records': len(records), 'requests': ck.requests}
+    except (CloudKitError, OSError, KeyError) as e:
+        report['errors'].append(f'cloudkit: {e}')
+
+
 def write_run_marker(now: dt.datetime, report: dict) -> None:
     RUNS.mkdir(exist_ok=True)
     name = f"last-run-{now:%d-%m-%Y-%H-%M}.txt"
@@ -193,7 +241,7 @@ def main() -> int:
             })
             update_history(house_dir, summary, ts)
             st.update(auctions=got['auctions'][2], commodities=got['commodities'][2])
-            st.update(listings=len(auctions) + len(commodities), items=len(summary), ts=ts)
+            st.update(listings=len(auctions) + len(commodities), items=len(summary), ts=ts, rev=st.get('rev', 0) + 1)
             report['houses'][key] = {'listings': st['listings'], 'items': len(summary), 'summary_bytes': size}
 
     # meta: every house with its ruleset, faction and last update, for the app
@@ -205,6 +253,7 @@ def main() -> int:
                                'published': st.get('auctions'), 'items': st.get('items', 0),
                                'listings': st.get('listings', 0)})
     write_gz(out / 'meta.json.gz', meta)
+    publish_cloudkit(out, state, report)
 
     STATE.parent.mkdir(exist_ok=True)
     STATE.write_text(json.dumps(state, indent=1, sort_keys=True) + '\n')
@@ -213,7 +262,8 @@ def main() -> int:
     print(json.dumps({k: v for k, v in report.items() if k != 'houses'}))
     print(sum(1 for v in report['houses'].values() if v != 'unchanged'), 'houses updated,',
           sum(1 for v in report['houses'].values() if v == 'unchanged'), 'unchanged')
-    return 1 if report['errors'] and not any(v != 'unchanged' for v in report['houses'].values()) else 0
+    failed = any(e.startswith('cloudkit') for e in report['errors'])
+    return 1 if failed or (report['errors'] and not any(v != 'unchanged' for v in report['houses'].values())) else 0
 
 
 if __name__ == '__main__':

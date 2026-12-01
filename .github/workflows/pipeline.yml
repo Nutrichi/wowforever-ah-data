@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      # Until the output goes to Cloudflare R2, the history lives in the Actions cache between runs.
+      # The history lives in the Actions cache between runs; the app reads the copies in CloudKit.
       - name: Restore output
         uses: actions/cache/restore@v4
         with:
@@ -39,6 +39,9 @@ jobs:
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+          CLOUDKIT_KEY_ID: ${{ secrets.CLOUDKIT_KEY_ID }}
+          CLOUDKIT_PRIVATE_KEY: ${{ secrets.CLOUDKIT_PRIVATE_KEY }}
+          CLOUDKIT_ENV: development  # production once the schema is deployed (Nutri decides)
         run: python pipeline/run.py ${{ inputs.force && '--force' || '' }}
       - name: Save output
         if: always()
