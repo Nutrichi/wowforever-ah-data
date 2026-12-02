@@ -1,5 +1,5 @@
 {
- "started": "2026-12-02T15:37:38+01:00",
+ "started": "2026-12-02T16:53:33+01:00",
  "houses": {
   "eu-110": "unchanged",
   "eu-111": "unchanged",
@@ -52,5 +52,5 @@
   "requests": 0
  },
  "requests": 62,
- "seconds": 26.4
+ "seconds": 25.7
 }
