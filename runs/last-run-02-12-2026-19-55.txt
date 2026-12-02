@@ -1,5 +1,5 @@
 {
- "started": "2026-12-02T18:39:41+01:00",
+ "started": "2026-12-02T19:55:53+01:00",
  "houses": {
   "eu-110": "unchanged",
   "eu-111": "unchanged",
@@ -34,10 +34,10 @@
  },
  "errors": [],
  "items": {
-  "count": 20692,
+  "count": 20693,
   "version": "1.60.1_70399",
   "lookups": 0,
-  "unknown": 295
+  "unknown": 294
  },
  "alerts": {
   "checked": 0,
@@ -52,5 +52,5 @@
   "requests": 0
  },
  "requests": 62,
- "seconds": 25.8
+ "seconds": 27.0
 }
