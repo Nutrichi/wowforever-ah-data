@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 
 from blizzard import REGIONS, Blizzard
 from alerts import check_alerts
+from feedback import feedback_to_issues
 from cloudkit import CloudKit, CloudKitError
 from items import fetch_items, lookup_missing, static_version
 
@@ -218,6 +219,10 @@ def publish_cloudkit(out: Path, state: dict, report: dict) -> None:
                     'items': ck.upload_asset('Meta', 'items', 'items', (out / 'items.json.gz').read_bytes())}}])
                 items['ck_rev'] = items['rev']
             report['alerts'] = check_alerts(ck, out, state, changed, lambda p: read_gz(p, {}))
+            try:
+                report['feedback'] = feedback_to_issues(ck, state)
+            except CloudKitError as e:  # feedback never fails the price run
+                report['feedback'] = {'error': str(e)[:200]}
             report['cloudkit'] = {'env': ck.env, 'records': len(records), 'requests': ck.requests}
     except (CloudKitError, OSError, KeyError) as e:
         report['errors'].append(f'cloudkit: {e}')

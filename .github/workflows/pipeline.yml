@@ -42,6 +42,7 @@ jobs:
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
           CLOUDKIT_KEY_ID: ${{ secrets.CLOUDKIT_KEY_ID }}
           CLOUDKIT_PRIVATE_KEY: ${{ secrets.CLOUDKIT_PRIVATE_KEY }}
+          FEEDBACK_ISSUES_TOKEN: ${{ secrets.FEEDBACK_ISSUES_TOKEN }}
           CLOUDKIT_ENV: development  # production once the schema is deployed (Nutri decides)
         run: python pipeline/run.py ${{ inputs.force && '--force' || '' }}
       - name: Save output
