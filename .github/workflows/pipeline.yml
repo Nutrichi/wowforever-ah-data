@@ -2,7 +2,9 @@ name: pipeline
 
 # Every 15 minutes: ask Blizzard for new auction house exports (If-Modified-Since) and process the new ones.
 # Every run commits state/state.json and runs/last-run-*.txt (5 newest), so the schedule never goes idle.
-# The schedule never fired after the repo was created (1 Dec 2026); this edit re-registers it.
+# GitHub's schedule never fired for this repo (1-2 Dec 2026), so every run also starts the next one itself, about 15
+# minutes after it started (Nutri, 2 December 2026). The cron stays as a backup. The concurrency group keeps at most
+# one run going and one waiting, so two chains collapse into one. If the next run cannot be started, an issue opens.
 on:
   schedule:
     - cron: '7,22,37,52 * * * *'
@@ -19,12 +21,16 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write   # start the next run
+  issues: write    # report a broken chain
 
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
+      - name: Note the start
+        run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -60,3 +66,17 @@ jobs:
           git commit -m "Run $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
           git pull --rebase -q
           git push -q
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          wait=$(( STARTED + 15 * 60 - $(date +%s) ))
+          if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+          for try in 1 2 3; do
+            gh workflow run pipeline.yml -R "$GITHUB_REPOSITORY" --ref main && exit 0
+            sleep 30
+          done
+          gh issue create -R "$GITHUB_REPOSITORY" --title "Pipeline chain stopped $(date -u +%Y-%m-%dT%H:%MZ)" \
+            --body "Run $GITHUB_RUN_ID could not start the next run. Start one by hand: Actions, pipeline, Run workflow."
+          exit 1
