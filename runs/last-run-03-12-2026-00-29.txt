@@ -1,0 +1,120 @@
+{
+ "started": "2026-12-03T00:29:15+01:00",
+ "houses": {
+  "eu-110": {
+   "listings": 385512,
+   "items": 32322,
+   "summary_bytes": 306393
+  },
+  "eu-111": {
+   "listings": 402426,
+   "items": 34593,
+   "summary_bytes": 328450
+  },
+  "eu-112": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 164
+  },
+  "eu-113": {
+   "listings": 422428,
+   "items": 35044,
+   "summary_bytes": 332330
+  },
+  "eu-114": {
+   "listings": 383252,
+   "items": 32337,
+   "summary_bytes": 301522
+  },
+  "eu-115": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 163
+  },
+  "eu-116": {
+   "listings": 73238,
+   "items": 8949,
+   "summary_bytes": 77897
+  },
+  "eu-117": {
+   "listings": 74961,
+   "items": 9379,
+   "summary_bytes": 80956
+  },
+  "eu-118": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 168
+  },
+  "eu-119": {
+   "listings": 62501,
+   "items": 8996,
+   "summary_bytes": 77263
+  },
+  "eu-120": {
+   "listings": 35339,
+   "items": 6292,
+   "summary_bytes": 52878
+  },
+  "eu-121": {
+   "listings": 2613,
+   "items": 775,
+   "summary_bytes": 6519
+  },
+  "eu-123": {
+   "listings": 49821,
+   "items": 7494,
+   "summary_bytes": 64625
+  },
+  "eu-124": {
+   "listings": 48444,
+   "items": 7600,
+   "summary_bytes": 64742
+  },
+  "eu-125": {
+   "listings": 2069,
+   "items": 656,
+   "summary_bytes": 5698
+  },
+  "us-110": "unchanged",
+  "us-111": "unchanged",
+  "us-112": "unchanged",
+  "us-113": "unchanged",
+  "us-114": "unchanged",
+  "us-115": "unchanged",
+  "us-116": "unchanged",
+  "us-117": "unchanged",
+  "us-118": "unchanged",
+  "us-119": "unchanged",
+  "us-120": "unchanged",
+  "us-121": "unchanged",
+  "us-123": "unchanged",
+  "us-124": "unchanged",
+  "us-125": "unchanged"
+ },
+ "errors": [],
+ "items": {
+  "count": 20694,
+  "version": "1.60.1_70399",
+  "lookups": 0,
+  "unknown": 293
+ },
+ "alerts": {
+  "checked": 0,
+  "hits": 0,
+  "active": 0
+ },
+ "feedback": {
+  "records": 0,
+  "new": 0,
+  "issues": 0,
+  "failed": 0
+ },
+ "cloudkit": {
+  "env": "development",
+  "records": 16,
+  "requests": 95
+ },
+ "requests": 62,
+ "seconds": 117.2
+}
