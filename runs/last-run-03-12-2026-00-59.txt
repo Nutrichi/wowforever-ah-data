@@ -1,5 +1,5 @@
 {
- "started": "2026-12-02T23:43:48+01:00",
+ "started": "2026-12-03T00:59:37+01:00",
  "houses": {
   "eu-110": "unchanged",
   "eu-111": "unchanged",
@@ -37,11 +37,12 @@
   "count": 20694,
   "version": "1.60.1_70399",
   "lookups": 0,
-  "unknown": 295
+  "unknown": 293
  },
  "alerts": {
   "checked": 0,
-  "hits": 0
+  "hits": 0,
+  "deleted_hits": 0
  },
  "feedback": {
   "skipped": "checked less than an hour ago"
@@ -49,8 +50,8 @@
  "cloudkit": {
   "env": "development",
   "records": 0,
-  "requests": 0
+  "requests": 1
  },
  "requests": 62,
- "seconds": 27.1
+ "seconds": 28.0
 }
