@@ -1,0 +1,76 @@
+{
+ "started": "2026-12-03T05:32:48+01:00",
+ "houses": {
+  "eu-110": {
+   "listings": 269398,
+   "items": 28176,
+   "summary_bytes": 262749
+  },
+  "eu-111": {
+   "listings": 265828,
+   "items": 30386,
+   "summary_bytes": 282724
+  },
+  "eu-112": "unchanged",
+  "eu-113": {
+   "listings": 285614,
+   "items": 30261,
+   "summary_bytes": 281092
+  },
+  "eu-114": {
+   "listings": 255240,
+   "items": 27236,
+   "summary_bytes": 249221
+  },
+  "eu-115": "unchanged",
+  "eu-116": "unchanged",
+  "eu-117": "unchanged",
+  "eu-118": "unchanged",
+  "eu-119": "unchanged",
+  "eu-120": "unchanged",
+  "eu-121": "unchanged",
+  "eu-123": "unchanged",
+  "eu-124": "unchanged",
+  "eu-125": "unchanged",
+  "us-110": "unchanged",
+  "us-111": "unchanged",
+  "us-112": "unchanged",
+  "us-113": "unchanged",
+  "us-114": "unchanged",
+  "us-115": "unchanged",
+  "us-116": "unchanged",
+  "us-117": "unchanged",
+  "us-118": "unchanged",
+  "us-119": "unchanged",
+  "us-120": "unchanged",
+  "us-121": "unchanged",
+  "us-123": "unchanged",
+  "us-124": "unchanged",
+  "us-125": "unchanged"
+ },
+ "errors": [],
+ "items": {
+  "count": 20694,
+  "version": "1.60.1_70399",
+  "lookups": 0,
+  "unknown": 295
+ },
+ "alerts": {
+  "checked": 0,
+  "hits": 0,
+  "active": 0
+ },
+ "feedback": {
+  "records": 0,
+  "new": 0,
+  "issues": 0,
+  "failed": 0
+ },
+ "cloudkit": {
+  "env": "development",
+  "records": 5,
+  "requests": 29
+ },
+ "requests": 62,
+ "seconds": 88.0
+}
