@@ -2,7 +2,7 @@
  "alerts": {},
  "feedback": {
   "done": [],
-  "last": 1796337958
+  "last": 1796341593
  },
  "hits_cleaned": 20790,
  "houses": {
@@ -282,5 +282,8 @@
   "ck_rev": 16,
   "rev": 16,
   "version": "1.60.1_70399"
+ },
+ "prod": {
+  "houses": {}
  }
 }
