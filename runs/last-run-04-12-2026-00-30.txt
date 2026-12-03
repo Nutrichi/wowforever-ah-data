@@ -1,0 +1,120 @@
+{
+ "started": "2026-12-04T00:30:58+01:00",
+ "houses": {
+  "eu-110": {
+   "listings": 380357,
+   "items": 32844,
+   "summary_bytes": 310240
+  },
+  "eu-111": {
+   "listings": 403474,
+   "items": 35056,
+   "summary_bytes": 332494
+  },
+  "eu-112": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 163
+  },
+  "eu-113": {
+   "listings": 407892,
+   "items": 34476,
+   "summary_bytes": 326925
+  },
+  "eu-114": {
+   "listings": 383827,
+   "items": 33112,
+   "summary_bytes": 307778
+  },
+  "eu-115": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 162
+  },
+  "eu-116": {
+   "listings": 71515,
+   "items": 8941,
+   "summary_bytes": 77655
+  },
+  "eu-117": {
+   "listings": 76180,
+   "items": 9745,
+   "summary_bytes": 84331
+  },
+  "eu-118": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 166
+  },
+  "eu-119": {
+   "listings": 64963,
+   "items": 9228,
+   "summary_bytes": 79227
+  },
+  "eu-120": {
+   "listings": 37003,
+   "items": 6326,
+   "summary_bytes": 53203
+  },
+  "eu-121": {
+   "listings": 2455,
+   "items": 778,
+   "summary_bytes": 6417
+  },
+  "eu-123": {
+   "listings": 48567,
+   "items": 7167,
+   "summary_bytes": 62230
+  },
+  "eu-124": {
+   "listings": 48605,
+   "items": 7671,
+   "summary_bytes": 65130
+  },
+  "eu-125": {
+   "listings": 2320,
+   "items": 739,
+   "summary_bytes": 6285
+  },
+  "us-110": "unchanged",
+  "us-111": "unchanged",
+  "us-112": "unchanged",
+  "us-113": "unchanged",
+  "us-114": "unchanged",
+  "us-115": "unchanged",
+  "us-116": "unchanged",
+  "us-117": "unchanged",
+  "us-118": "unchanged",
+  "us-119": "unchanged",
+  "us-120": "unchanged",
+  "us-121": "unchanged",
+  "us-123": "unchanged",
+  "us-124": "unchanged",
+  "us-125": "unchanged"
+ },
+ "errors": [],
+ "items": {
+  "count": 20694,
+  "version": "1.60.1_70399",
+  "lookups": 1,
+  "unknown": 294,
+  "bonus": 112,
+  "bonus_unknown": 0
+ },
+ "cloudkit": {
+  "development": {
+   "records": 16,
+   "requests": 94
+  }
+ },
+ "alerts": {
+  "checked": 0,
+  "hits": 0,
+  "active": 0
+ },
+ "feedback": {
+  "skipped": "checked less than an hour ago"
+ },
+ "requests": 65,
+ "seconds": 171.3
+}
