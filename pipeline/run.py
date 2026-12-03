@@ -25,10 +25,12 @@ from alerts import check_alerts
 from feedback import feedback_to_issues
 from cloudkit import CloudKit, CloudKitError
 from items import fetch_items, lookup_missing, static_version
+from bonus import fetch_bonus_names
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / 'state' / 'state.json'
 ITEM_FALLBACK = ROOT / 'state' / 'item-fallback.json'  # names of items the Forever namespace does not know
+BONUS_NAMES = ROOT / 'state' / 'bonus-names.json'  # suffix per bonus list ("of the Bear"), see bonus.py
 RUNS = ROOT / 'runs'
 KEEP_RUNS = 5
 SHARDS = 32
@@ -164,8 +166,13 @@ def update_items(api: Blizzard, out: Path, state: dict, now: dt.datetime, report
                 cache = {k: v for k, v in cache.items() if v}  # unknown items get another chance after a patch
             info['version'] = data['version']
     ids = set()
+    bonus_ids = set()
     for summary in out.glob('*/*/summary.json.gz'):
-        ids |= {k.split(':')[0] for k in read_gz(summary, {}).get('items', {})}
+        for k in read_gz(summary, {}).get('items', {}):
+            item_id, _, bonus = k.partition(':')
+            ids.add(item_id)
+            if bonus:
+                bonus_ids.update(bonus.split('.'))
     missing = sorted(i for i in ids if i not in data['items'])
     looked = lookup_missing(api, missing, cache)
     for i in missing:
@@ -174,11 +181,28 @@ def update_items(api: Blizzard, out: Path, state: dict, now: dt.datetime, report
             changed = True
     if looked:
         ITEM_FALLBACK.write_text(json.dumps(cache, sort_keys=True, separators=(',', ':')) + '\n')
+    # variant names: refresh from the game data when an unknown bonus list shows up, at most once a day
+    bonus = json.loads(BONUS_NAMES.read_text()) if BONUS_NAMES.exists() else {'build': None, 'names': {}}
+    unknown = sorted(b for b in bonus_ids if b not in bonus['names'])
+    if unknown and info.get('bonus_checked') != today:
+        info['bonus_checked'] = today
+        try:
+            build, names = fetch_bonus_names()
+            bonus = {'build': build, 'names': names}
+            BONUS_NAMES.write_text(json.dumps(bonus, indent=0, sort_keys=True) + '\n')
+            unknown = sorted(b for b in bonus_ids if b not in names)
+        except (OSError, ValueError, KeyError) as e:
+            report['errors'].append(f'bonus names: {e}')
+    used = {b: bonus['names'][b] for b in sorted(bonus_ids) if b in bonus['names']}
+    if data.get('bonus') != used:
+        data['bonus'] = used
+        changed = True
     if changed:
         write_gz(path, data)
         info['rev'] = info.get('rev', 0) + 1
     report['items'] = {'count': len(data['items']), 'version': data['version'], 'lookups': looked,
-                       'unknown': sum(1 for i in missing if not cache.get(i))}
+                       'unknown': sum(1 for i in missing if not cache.get(i)),
+                       'bonus': len(used), 'bonus_unknown': len(unknown)}
 
 
 def publish_cloudkit(out: Path, state: dict, report: dict) -> None:
