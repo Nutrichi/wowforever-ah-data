@@ -1,0 +1,119 @@
+{
+ "started": "2026-12-03T22:29:42+01:00",
+ "houses": {
+  "eu-110": {
+   "listings": 364809,
+   "items": 32041,
+   "summary_bytes": 303193
+  },
+  "eu-111": {
+   "listings": 397470,
+   "items": 34475,
+   "summary_bytes": 326438
+  },
+  "eu-112": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 163
+  },
+  "eu-113": {
+   "listings": 402805,
+   "items": 33655,
+   "summary_bytes": 318887
+  },
+  "eu-114": {
+   "listings": 373288,
+   "items": 32102,
+   "summary_bytes": 298603
+  },
+  "eu-115": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 161
+  },
+  "eu-116": {
+   "listings": 69586,
+   "items": 8643,
+   "summary_bytes": 75268
+  },
+  "eu-117": {
+   "listings": 74811,
+   "items": 9396,
+   "summary_bytes": 81102
+  },
+  "eu-118": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 166
+  },
+  "eu-119": {
+   "listings": 63110,
+   "items": 9074,
+   "summary_bytes": 78007
+  },
+  "eu-120": {
+   "listings": 35984,
+   "items": 6195,
+   "summary_bytes": 52309
+  },
+  "eu-121": {
+   "listings": 2493,
+   "items": 778,
+   "summary_bytes": 6476
+  },
+  "eu-123": {
+   "listings": 46422,
+   "items": 7025,
+   "summary_bytes": 61041
+  },
+  "eu-124": {
+   "listings": 47544,
+   "items": 7535,
+   "summary_bytes": 64580
+  },
+  "eu-125": {
+   "listings": 2363,
+   "items": 718,
+   "summary_bytes": 6132
+  },
+  "us-110": "unchanged",
+  "us-111": "unchanged",
+  "us-112": "unchanged",
+  "us-113": "unchanged",
+  "us-114": "unchanged",
+  "us-115": "unchanged",
+  "us-116": "unchanged",
+  "us-117": "unchanged",
+  "us-118": "unchanged",
+  "us-119": "unchanged",
+  "us-120": "unchanged",
+  "us-121": "unchanged",
+  "us-123": "unchanged",
+  "us-124": "unchanged",
+  "us-125": "unchanged"
+ },
+ "errors": [],
+ "items": {
+  "count": 20694,
+  "version": "1.60.1_70399",
+  "lookups": 0,
+  "unknown": 295,
+  "bonus": 111,
+  "bonus_unknown": 0
+ },
+ "alerts": {
+  "checked": 0,
+  "hits": 0,
+  "active": 0
+ },
+ "feedback": {
+  "skipped": "checked less than an hour ago"
+ },
+ "cloudkit": {
+  "env": "development",
+  "records": 16,
+  "requests": 97
+ },
+ "requests": 62,
+ "seconds": 162.1
+}
