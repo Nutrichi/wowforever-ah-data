@@ -206,16 +206,29 @@ def update_items(api: Blizzard, out: Path, state: dict, now: dt.datetime, report
 
 
 def publish_cloudkit(out: Path, state: dict, report: dict) -> None:
-    """Upload every house whose newest data is not yet in CloudKit, plus the meta record (Nutri, 1 December 2026).
-
-    state['houses'][key]['ck_rev'] holds the revision that CloudKit has (rev goes up with every update); a failed upload is retried on the next run.
-    """
+    """Upload to every CloudKit environment that has a key (Nutri, 3 December 2026): Development for debug builds,
+    Production for builds on a phone and the App Store. Both use the same private key; Production has its own key id."""
     if not os.environ.get('CLOUDKIT_KEY_ID'):
         report['cloudkit'] = 'skipped (no key)'
         return
-    changed = [k for k, st in sorted(state['houses'].items()) if st.get('rev') and st.get('ck_rev') != st['rev']]
+    report['cloudkit'] = {}
+    publish_env(out, state, report, 'development', os.environ['CLOUDKIT_KEY_ID'], state)
+    if os.environ.get('CLOUDKIT_PROD_KEY_ID'):
+        publish_env(out, state, report, 'production', os.environ['CLOUDKIT_PROD_KEY_ID'], state.setdefault('prod', {}))
+
+
+def publish_env(out: Path, state: dict, report: dict, env: str, key_id: str, mem: dict) -> None:
+    """Upload every house whose newest data is not yet in this environment, plus the meta record (Nutri, 1 December 2026).
+
+    The revision that CloudKit has: state['houses'][key]['ck_rev'] for Development, mem['houses'][key] for Production
+    (rev goes up with every update); a failed upload is retried on the next run. Alerts and feedback keep their memory in
+    `mem` (the top level of state for Development), so the two environments never mix.
+    """
+    dev = env == 'development'
+    have = {k: (st.get('ck_rev') if dev else mem.setdefault('houses', {}).get(k)) for k, st in state['houses'].items()}
+    changed = [k for k, st in sorted(state['houses'].items()) if st.get('rev') and have[k] != st['rev']]
     try:
-        with CloudKit() as ck:
+        with CloudKit(env, key_id) as ck:
             records = []
             for key in changed:
                 region, hid = key.split('-')
@@ -235,21 +248,32 @@ def publish_cloudkit(out: Path, state: dict, report: dict) -> None:
                 records.append({'recordType': 'Meta', 'recordName': 'meta', 'fields': meta})
                 ck.save(records)
                 for key in changed:
-                    state['houses'][key]['ck_rev'] = state['houses'][key]['rev']
+                    if dev:
+                        state['houses'][key]['ck_rev'] = state['houses'][key]['rev']
+                    else:
+                        mem['houses'][key] = state['houses'][key]['rev']
             items = state.get('items', {})
-            if items.get('rev') and items.get('ck_rev') != items['rev']:
+            items_have = items.get('ck_rev') if dev else mem.get('items_rev')
+            if items.get('rev') and items_have != items['rev']:
                 ck.save([{'recordType': 'Meta', 'recordName': 'items', 'fields': {
                     'updated': int(time.time()), 'itemsRev': items['rev'], 'itemsVersion': items.get('version') or '',
                     'items': ck.upload_asset('Meta', 'items', 'items', (out / 'items.json.gz').read_bytes())}}])
-                items['ck_rev'] = items['rev']
-            report['alerts'] = check_alerts(ck, out, state, changed, lambda p: read_gz(p, {}))
+                if dev:
+                    items['ck_rev'] = items['rev']
+                else:
+                    mem['items_rev'] = items['rev']
+            alerts = check_alerts(ck, out, mem, changed, lambda p: read_gz(p, {}))
             try:
-                report['feedback'] = feedback_to_issues(ck, state)
+                feedback = feedback_to_issues(ck, mem)
             except CloudKitError as e:  # feedback never fails the price run
-                report['feedback'] = {'error': str(e)[:200]}
-            report['cloudkit'] = {'env': ck.env, 'records': len(records), 'requests': ck.requests}
+                feedback = {'error': str(e)[:200]}
+            if dev:
+                report['alerts'], report['feedback'] = alerts, feedback
+            else:
+                report['alerts_prod'], report['feedback_prod'] = alerts, feedback
+            report['cloudkit'][env] = {'records': len(records), 'requests': ck.requests}
     except (CloudKitError, OSError, KeyError) as e:
-        report['errors'].append(f'cloudkit: {e}')
+        report['errors'].append(f'cloudkit {env}: {e}')
 
 
 def write_run_marker(now: dt.datetime, report: dict) -> None:

@@ -49,7 +49,8 @@ jobs:
           CLOUDKIT_KEY_ID: ${{ secrets.CLOUDKIT_KEY_ID }}
           CLOUDKIT_PRIVATE_KEY: ${{ secrets.CLOUDKIT_PRIVATE_KEY }}
           FEEDBACK_ISSUES_TOKEN: ${{ secrets.FEEDBACK_ISSUES_TOKEN }}
-          CLOUDKIT_ENV: development  # production once the schema is deployed (Nutri decides)
+          # Development always; Production as soon as this secret exists (same private key, its own key id).
+          CLOUDKIT_PROD_KEY_ID: ${{ secrets.CLOUDKIT_PROD_KEY_ID }}
         run: python pipeline/run.py ${{ inputs.force && '--force' || '' }}
       - name: Save output
         if: always()

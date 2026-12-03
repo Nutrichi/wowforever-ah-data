@@ -2,7 +2,8 @@
 
 Authentication with a server-to-server key (Nutri, 1 December 2026): env CLOUDKIT_KEY_ID and CLOUDKIT_PRIVATE_KEY (PEM,
 EC P-256). Every request is signed: base64(ECDSA-SHA256("date:base64(sha256(body)):subpath")).
-CLOUDKIT_ENV is 'development' (default) or 'production'.
+CLOUDKIT_ENV is 'development' (default) or 'production'. A server-to-server key belongs to one environment: the same
+key pair is registered twice, so Production has its own key id (CLOUDKIT_PROD_KEY_ID, Nutri, 3 December 2026).
 """
 from __future__ import annotations
 
@@ -26,8 +27,8 @@ class CloudKitError(RuntimeError):
 
 
 class CloudKit:
-    def __init__(self, env: str | None = None) -> None:
-        self.key_id = os.environ['CLOUDKIT_KEY_ID'].strip()
+    def __init__(self, env: str | None = None, key_id: str | None = None) -> None:
+        self.key_id = (key_id or os.environ['CLOUDKIT_KEY_ID']).strip()
         pem = os.environ['CLOUDKIT_PRIVATE_KEY'].strip().replace('\\n', '\n')
         self.env = env or os.environ.get('CLOUDKIT_ENV', 'development')
         fd, self._key_path = tempfile.mkstemp(suffix='.pem')
