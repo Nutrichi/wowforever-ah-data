@@ -1,0 +1,132 @@
+{
+ "started": "2026-12-04T07:26:36+01:00",
+ "houses": {
+  "eu-110": {
+   "listings": 214071,
+   "items": 25637,
+   "summary_bytes": 237246
+  },
+  "eu-111": {
+   "listings": 217350,
+   "items": 27978,
+   "summary_bytes": 258301
+  },
+  "eu-112": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 163
+  },
+  "eu-113": {
+   "listings": 215708,
+   "items": 26575,
+   "summary_bytes": 245061
+  },
+  "eu-114": {
+   "listings": 206331,
+   "items": 24962,
+   "summary_bytes": 226985
+  },
+  "eu-115": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 161
+  },
+  "eu-116": {
+   "listings": 41258,
+   "items": 6426,
+   "summary_bytes": 56307
+  },
+  "eu-117": {
+   "listings": 39105,
+   "items": 6568,
+   "summary_bytes": 57077
+  },
+  "eu-118": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 166
+  },
+  "eu-119": {
+   "listings": 40182,
+   "items": 7199,
+   "summary_bytes": 61653
+  },
+  "eu-120": {
+   "listings": 24036,
+   "items": 4895,
+   "summary_bytes": 41316
+  },
+  "eu-121": {
+   "listings": 1724,
+   "items": 590,
+   "summary_bytes": 4933
+  },
+  "eu-123": {
+   "listings": 29867,
+   "items": 5578,
+   "summary_bytes": 48735
+  },
+  "eu-124": {
+   "listings": 31323,
+   "items": 5990,
+   "summary_bytes": 50796
+  },
+  "eu-125": {
+   "listings": 1569,
+   "items": 576,
+   "summary_bytes": 4936
+  },
+  "us-110": "unchanged",
+  "us-111": "unchanged",
+  "us-112": "unchanged",
+  "us-113": "unchanged",
+  "us-114": "unchanged",
+  "us-115": "unchanged",
+  "us-116": "unchanged",
+  "us-117": "unchanged",
+  "us-118": "unchanged",
+  "us-119": "unchanged",
+  "us-120": "unchanged",
+  "us-121": "unchanged",
+  "us-123": "unchanged",
+  "us-124": "unchanged",
+  "us-125": "unchanged"
+ },
+ "errors": [],
+ "items": {
+  "count": 20695,
+  "version": "1.60.1_70399",
+  "lookups": 0,
+  "unknown": 295,
+  "bonus": 111,
+  "bonus_unknown": 0
+ },
+ "cloudkit": {
+  "development": {
+   "records": 16,
+   "requests": 97
+  },
+  "production": {
+   "records": 16,
+   "requests": 97
+  }
+ },
+ "alerts": {
+  "checked": 0,
+  "hits": 0,
+  "active": 0
+ },
+ "feedback": {
+  "skipped": "checked less than an hour ago"
+ },
+ "alerts_prod": {
+  "checked": 2,
+  "hits": 0,
+  "active": 2
+ },
+ "feedback_prod": {
+  "skipped": "checked less than an hour ago"
+ },
+ "requests": 62,
+ "seconds": 257.2
+}
