@@ -71,6 +71,19 @@ def item_key(item: dict) -> str:
     return f"{item['id']}:{'.'.join(map(str, sorted(bonus)))}" if bonus else str(item['id'])
 
 
+# Per house key, per item id (all variants together): the cheapest listings as [unit price, quantity], cheapest first.
+# Only for this run, for alerts with a quantity (Nutri, 4 December 2026): "at least 20 at or below 1g".
+LADDERS: dict[str, dict[str, list]] = {}
+LADDER_ROWS = 100
+
+
+def ladder_of(units: dict[str, list[tuple[int, int]]]) -> dict[str, list]:
+    by_id: dict[str, list] = {}
+    for key, rows in units.items():
+        by_id.setdefault(key.split(':')[0], []).extend(rows)
+    return {i: sorted(rows)[:LADDER_ROWS] for i, rows in by_id.items()}
+
+
 def summarize(auctions: list, commodities: list) -> dict[str, list]:
     """Per item key: [min unit price, market price, median unit price, units, listings], prices in copper."""
     units: dict[str, list[tuple[int, int]]] = {}
@@ -101,6 +114,7 @@ def summarize(auctions: list, commodities: list) -> dict[str, list]:
                 median = price
                 break
         out[key] = [rows[0][0], value // acc, median, total, len(rows)]
+    summarize.last_units = units
     return out
 
 
@@ -262,7 +276,7 @@ def publish_env(out: Path, state: dict, report: dict, env: str, key_id: str, mem
                     items['ck_rev'] = items['rev']
                 else:
                     mem['items_rev'] = items['rev']
-            alerts = check_alerts(ck, out, mem, changed, lambda p: read_gz(p, {}))
+            alerts = check_alerts(ck, out, mem, changed, lambda p: read_gz(p, {}), LADDERS)
             try:
                 feedback = feedback_to_issues(ck, mem)
             except CloudKitError as e:  # feedback never fails the price run
@@ -329,6 +343,7 @@ def main() -> int:
             auctions = got['auctions'][1].get('auctions', [])
             commodities = got['commodities'][1].get('auctions', [])
             summary = summarize(auctions, commodities)
+            LADDERS[key] = ladder_of(summarize.last_units)
             ts = int(time.time())
             ts -= ts % 3600  # one point per hour
             ruleset, faction = HOUSES.get(hid, ('unknown', 'unknown'))

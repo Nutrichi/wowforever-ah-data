@@ -69,6 +69,7 @@ DEFINE SCHEMA
         faction         STRING,
         price           INT64,
         direction       STRING,
+        quantity        INT64,
         active          INT64 QUERYABLE,
         expires         INT64 QUERYABLE,
         language        STRING,
