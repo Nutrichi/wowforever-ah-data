@@ -1,5 +1,5 @@
 {
- "started": "2026-12-05T13:47:36+01:00",
+ "started": "2026-12-05T15:03:18+01:00",
  "houses": {
   "eu-110": "unchanged",
   "eu-111": "unchanged",
@@ -37,8 +37,8 @@
   "count": 20696,
   "version": "1.60.1_70399",
   "lookups": 0,
-  "unknown": 296,
-  "bonus": 112,
+  "unknown": 295,
+  "bonus": 111,
   "bonus_unknown": 0
  },
  "cloudkit": {
@@ -66,5 +66,5 @@
   "skipped": "checked less than an hour ago"
  },
  "requests": 62,
- "seconds": 25.7
+ "seconds": 24.3
 }
