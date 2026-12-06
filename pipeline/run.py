@@ -24,12 +24,13 @@ from blizzard import REGIONS, Blizzard
 from alerts import check_alerts
 from feedback import feedback_to_issues
 from cloudkit import CloudKit, CloudKitError
-from items import fetch_items, lookup_missing, static_version
+from items import fetch_icons, fetch_items, lookup_icons, lookup_missing, static_version
 from bonus import fetch_bonus_names
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / 'state' / 'state.json'
 ITEM_FALLBACK = ROOT / 'state' / 'item-fallback.json'  # names of items the Forever namespace does not know
+ICON_FALLBACK = ROOT / 'state' / 'icon-fallback.json'  # icons of the items above, from the classic namespaces
 BONUS_NAMES = ROOT / 'state' / 'bonus-names.json'  # suffix per bonus list ("of the Bear"), see bonus.py
 RUNS = ROOT / 'runs'
 KEEP_RUNS = 5
@@ -195,6 +196,27 @@ def update_items(api: Blizzard, out: Path, state: dict, now: dt.datetime, report
             changed = True
     if looked:
         ITEM_FALLBACK.write_text(json.dumps(cache, sort_keys=True, separators=(',', ':')) + '\n')
+    # official icons (Nutri, 6 December 2026): {item id: file data id}, the whole list again with a new static build
+    icon_info = {'lookups': 0}
+    if changed and info.get('icons_version') != data['version'] or 'icon' not in data:
+        try:
+            forever = fetch_icons(api)
+            data['icon'] = {i: forever[i] for i in data['items'] if i in forever}
+            info['icons_version'] = data['version']
+            changed = True
+        except RuntimeError as e:
+            report['errors'].append(f'icons: {e}')
+    if 'icon' in data:
+        icon_cache = json.loads(ICON_FALLBACK.read_text()) if ICON_FALLBACK.exists() else {}
+        without = sorted(i for i in data['items'] if i not in data['icon'] and i in cache)
+        icon_info['lookups'] = lookup_icons(api, without, icon_cache, limit=1500)
+        if icon_info['lookups']:
+            ICON_FALLBACK.write_text(json.dumps(icon_cache, sort_keys=True, separators=(',', ':')) + '\n')
+        for i in without:
+            if icon_cache.get(i):
+                data['icon'][i] = icon_cache[i]
+                changed = True
+        icon_info['count'] = len(data['icon'])
     # variant names: refresh from the game data when an unknown bonus list shows up, at most once a day
     bonus = json.loads(BONUS_NAMES.read_text()) if BONUS_NAMES.exists() else {'build': None, 'names': {}}
     unknown = sorted(b for b in bonus_ids if b not in bonus['names'])
@@ -216,7 +238,7 @@ def update_items(api: Blizzard, out: Path, state: dict, now: dt.datetime, report
         info['rev'] = info.get('rev', 0) + 1
     report['items'] = {'count': len(data['items']), 'version': data['version'], 'lookups': looked,
                        'unknown': sum(1 for i in missing if not cache.get(i)),
-                       'bonus': len(used), 'bonus_unknown': len(unknown)}
+                       'bonus': len(used), 'bonus_unknown': len(unknown), 'icons': icon_info}
 
 
 def publish_cloudkit(out: Path, state: dict, report: dict) -> None:

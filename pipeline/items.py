@@ -60,6 +60,58 @@ def fetch_items(api: Blizzard, region: str = 'eu') -> dict:
     return {'version': version, 'fields': FIELDS, 'items': items}
 
 
+def _icon(media: dict) -> int | None:
+    for asset in media.get('assets') or []:
+        if asset.get('key') == 'icon' and asset.get('file_data_id'):
+            return int(asset['file_data_id'])
+    return None
+
+
+def fetch_icons(api: Blizzard, region: str = 'eu') -> dict[str, int]:
+    """Official icon of every Forever item (Nutri, 6 December 2026): the media search walks the item ids in blocks of
+    1000, like fetch_items (about 20 requests). Returns {item id: file data id}; the app loads the picture from
+    Blizzard's own image server, https://render.worldofwarcraft.com/forever-eu/icons/56/<file data id>.jpg."""
+    icons: dict[str, int] = {}
+    last = 0
+    while True:
+        status, data, _ = api.get(region, f'/data/wow/search/media?_tag=item&orderby=id&_pageSize=1000&id=[{last + 1},9999999]',
+                                  f'static-forever-{region}')
+        if status != 200 or data is None:
+            raise RuntimeError(f'media search HTTP {status} after id {last}')
+        results = data.get('results', [])
+        if not results:
+            break
+        for r in results:
+            d = r['data']
+            icon = _icon(d)
+            if icon:
+                icons[str(d['id'])] = icon
+            last = max(last, d['id'])
+        if len(results) < 1000:
+            break
+    return icons
+
+
+def lookup_icons(api: Blizzard, ids: list[str], cache: dict, region: str = 'eu', limit: int = 4000) -> int:
+    """Icons of items the Forever namespace does not know (the classic fallback items), one by one, remembered in
+    `cache` (None when nobody has one). Returns the number of lookups."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    todo = [i for i in ids if i not in cache][:limit]
+
+    def one(item_id: str):
+        for ns in FALLBACK_NAMESPACES:
+            status, d, _ = api.get(region, f'/data/wow/media/item/{item_id}', ns.format(r=region))
+            if status == 200 and d and _icon(d):
+                return item_id, _icon(d)
+        return item_id, None
+
+    with ThreadPoolExecutor(8) as pool:
+        for item_id, icon in pool.map(one, todo):
+            cache[item_id] = icon
+    return len(todo)
+
+
 FALLBACK_NAMESPACES = ('static-classic1x-{r}', 'static-classic-{r}', 'static-{r}')
 
 
