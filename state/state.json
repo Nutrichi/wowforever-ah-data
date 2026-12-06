@@ -2,7 +2,7 @@
  "alerts": {},
  "feedback": {
   "done": [],
-  "last": 1796574915
+  "last": 1796578569
  },
  "hits_cleaned": 20793,
  "houses": {
@@ -279,8 +279,9 @@
  },
  "items": {
   "checked": "2026-12-06",
-  "ck_rev": 70,
-  "rev": 70,
+  "ck_rev": 71,
+  "icons_version": "1.60.1_70399",
+  "rev": 71,
   "version": "1.60.1_70399"
  },
  "prod": {
@@ -294,7 +295,7 @@
    "done": [
     "28500871-A59C-4F20-BE7D-736E8B7B96F3"
    ],
-   "last": 1796574916
+   "last": 1796578570
   },
   "hits_cleaned": 20793,
   "houses": {
@@ -329,6 +330,6 @@
    "us-124": 105,
    "us-125": 105
   },
-  "items_rev": 70
+  "items_rev": 71
  }
 }
