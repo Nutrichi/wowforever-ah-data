@@ -7,22 +7,22 @@
  "hits_cleaned": 20794,
  "houses": {
   "eu-110": {
-   "auctions": "Mon, 7 Dec 2026 10:17:49 GMT",
-   "ck_rev": 121,
-   "commodities": "Mon, 7 Dec 2026 10:17:49 GMT",
-   "items": 26847,
-   "listings": 215635,
-   "rev": 121,
-   "ts": 1796637600
+   "auctions": "Mon, 7 Dec 2026 11:17:51 GMT",
+   "ck_rev": 122,
+   "commodities": "Mon, 7 Dec 2026 11:17:51 GMT",
+   "items": 27563,
+   "listings": 232923,
+   "rev": 122,
+   "ts": 1796641200
   },
   "eu-111": {
-   "auctions": "Mon, 7 Dec 2026 10:17:50 GMT",
-   "ck_rev": 121,
-   "commodities": "Mon, 7 Dec 2026 10:17:50 GMT",
-   "items": 26770,
-   "listings": 224879,
-   "rev": 121,
-   "ts": 1796637600
+   "auctions": "Mon, 7 Dec 2026 11:17:51 GMT",
+   "ck_rev": 122,
+   "commodities": "Mon, 7 Dec 2026 11:17:51 GMT",
+   "items": 27456,
+   "listings": 239064,
+   "rev": 122,
+   "ts": 1796641200
   },
   "eu-112": {
    "auctions": "Mon, 7 Dec 2026 11:17:36 GMT",
@@ -34,22 +34,22 @@
    "ts": 1796641200
   },
   "eu-113": {
-   "auctions": "Mon, 7 Dec 2026 10:17:51 GMT",
-   "ck_rev": 121,
-   "commodities": "Mon, 7 Dec 2026 10:17:51 GMT",
-   "items": 26737,
-   "listings": 241612,
-   "rev": 121,
-   "ts": 1796637600
+   "auctions": "Mon, 7 Dec 2026 11:17:52 GMT",
+   "ck_rev": 122,
+   "commodities": "Mon, 7 Dec 2026 11:17:52 GMT",
+   "items": 27552,
+   "listings": 258020,
+   "rev": 122,
+   "ts": 1796641200
   },
   "eu-114": {
-   "auctions": "Mon, 7 Dec 2026 10:17:50 GMT",
-   "ck_rev": 121,
-   "commodities": "Mon, 7 Dec 2026 10:17:50 GMT",
-   "items": 26117,
-   "listings": 226712,
-   "rev": 121,
-   "ts": 1796637600
+   "auctions": "Mon, 7 Dec 2026 11:17:52 GMT",
+   "ck_rev": 122,
+   "commodities": "Mon, 7 Dec 2026 11:17:52 GMT",
+   "items": 27030,
+   "listings": 244199,
+   "rev": 122,
+   "ts": 1796641200
   },
   "eu-115": {
    "auctions": "Mon, 7 Dec 2026 11:17:36 GMT",
@@ -299,11 +299,11 @@
   },
   "hits_cleaned": 20794,
   "houses": {
-   "eu-110": 121,
-   "eu-111": 121,
+   "eu-110": 122,
+   "eu-111": 122,
    "eu-112": 122,
-   "eu-113": 121,
-   "eu-114": 121,
+   "eu-113": 122,
+   "eu-114": 122,
    "eu-115": 122,
    "eu-116": 122,
    "eu-117": 122,
