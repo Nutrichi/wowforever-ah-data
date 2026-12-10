@@ -7,22 +7,22 @@
  "hits_cleaned": 20797,
  "houses": {
   "eu-110": {
-   "auctions": "Thu, 10 Dec 2026 17:39:01 GMT",
-   "ck_rev": 192,
-   "commodities": "Thu, 10 Dec 2026 17:39:01 GMT",
-   "items": 30414,
-   "listings": 349672,
-   "rev": 192,
-   "ts": 1796922000
+   "auctions": "Thu, 10 Dec 2026 18:39:42 GMT",
+   "ck_rev": 193,
+   "commodities": "Thu, 10 Dec 2026 18:39:42 GMT",
+   "items": 29965,
+   "listings": 355958,
+   "rev": 193,
+   "ts": 1796925600
   },
   "eu-111": {
-   "auctions": "Thu, 10 Dec 2026 17:39:03 GMT",
-   "ck_rev": 192,
-   "commodities": "Thu, 10 Dec 2026 17:39:03 GMT",
-   "items": 31744,
-   "listings": 353595,
-   "rev": 192,
-   "ts": 1796922000
+   "auctions": "Thu, 10 Dec 2026 18:39:48 GMT",
+   "ck_rev": 193,
+   "commodities": "Thu, 10 Dec 2026 18:39:48 GMT",
+   "items": 32182,
+   "listings": 367561,
+   "rev": 193,
+   "ts": 1796925600
   },
   "eu-112": {
    "auctions": "Thu, 10 Dec 2026 18:37:04 GMT",
@@ -34,22 +34,22 @@
    "ts": 1796925600
   },
   "eu-113": {
-   "auctions": "Thu, 10 Dec 2026 17:39:05 GMT",
-   "ck_rev": 192,
-   "commodities": "Thu, 10 Dec 2026 17:39:05 GMT",
-   "items": 29894,
-   "listings": 363719,
-   "rev": 192,
-   "ts": 1796922000
+   "auctions": "Thu, 10 Dec 2026 18:39:50 GMT",
+   "ck_rev": 193,
+   "commodities": "Thu, 10 Dec 2026 18:39:50 GMT",
+   "items": 29810,
+   "listings": 374875,
+   "rev": 193,
+   "ts": 1796925600
   },
   "eu-114": {
-   "auctions": "Thu, 10 Dec 2026 17:38:52 GMT",
-   "ck_rev": 192,
-   "commodities": "Thu, 10 Dec 2026 17:38:52 GMT",
-   "items": 28701,
-   "listings": 335624,
-   "rev": 192,
-   "ts": 1796922000
+   "auctions": "Thu, 10 Dec 2026 18:39:37 GMT",
+   "ck_rev": 193,
+   "commodities": "Thu, 10 Dec 2026 18:39:38 GMT",
+   "items": 29271,
+   "listings": 346904,
+   "rev": 193,
+   "ts": 1796925600
   },
   "eu-115": {
    "auctions": "Thu, 10 Dec 2026 18:37:04 GMT",
@@ -279,9 +279,9 @@
  },
  "items": {
   "checked": "2026-12-10",
-  "ck_rev": 131,
+  "ck_rev": 132,
   "icons_version": "1.60.1_70399",
-  "rev": 131,
+  "rev": 132,
   "version": "1.60.1_70399"
  },
  "prod": {
@@ -299,11 +299,11 @@
   },
   "hits_cleaned": 20797,
   "houses": {
-   "eu-110": 192,
-   "eu-111": 192,
+   "eu-110": 193,
+   "eu-111": 193,
    "eu-112": 193,
-   "eu-113": 192,
-   "eu-114": 192,
+   "eu-113": 193,
+   "eu-114": 193,
    "eu-115": 193,
    "eu-116": 193,
    "eu-117": 193,
@@ -330,6 +330,6 @@
    "us-124": 195,
    "us-125": 195
   },
-  "items_rev": 131
+  "items_rev": 132
  }
 }
