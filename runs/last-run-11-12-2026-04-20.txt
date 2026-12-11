@@ -1,5 +1,5 @@
 {
- "started": "2026-12-11T03:04:35+01:00",
+ "started": "2026-12-11T04:20:32+01:00",
  "houses": {
   "eu-110": "unchanged",
   "eu-111": "unchanged",
@@ -38,7 +38,7 @@
   "version": "1.60.1_70399",
   "lookups": 0,
   "unknown": 304,
-  "bonus": 114,
+  "bonus": 115,
   "bonus_unknown": 0,
   "icons": {
    "lookups": 0,
@@ -70,5 +70,5 @@
   "skipped": "checked less than an hour ago"
  },
  "requests": 62,
- "seconds": 26.6
+ "seconds": 26.1
 }
