@@ -268,13 +268,13 @@
    "ts": 1797001200
   },
   "us-125": {
-   "auctions": "Fri, 11 Dec 2026 15:29:38 GMT",
-   "ck_rev": 216,
-   "commodities": "Fri, 11 Dec 2026 15:29:38 GMT",
-   "items": 1086,
-   "listings": 3346,
-   "rev": 216,
-   "ts": 1797001200
+   "auctions": "Fri, 11 Dec 2026 16:29:38 GMT",
+   "ck_rev": 217,
+   "commodities": "Fri, 11 Dec 2026 16:29:38 GMT",
+   "items": 1043,
+   "listings": 3281,
+   "rev": 217,
+   "ts": 1797004800
   }
  },
  "items": {
@@ -328,7 +328,7 @@
    "us-121": 216,
    "us-123": 216,
    "us-124": 216,
-   "us-125": 216
+   "us-125": 217
   },
   "items_rev": 151
  }
