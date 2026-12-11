@@ -1,0 +1,118 @@
+{
+ "started": "2026-12-11T06:52:04+01:00",
+ "houses": {
+  "eu-110": {
+   "listings": 281215,
+   "items": 28822,
+   "summary_bytes": 268320
+  },
+  "eu-111": {
+   "listings": 275703,
+   "items": 30454,
+   "summary_bytes": 281106
+  },
+  "eu-112": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 164
+  },
+  "eu-113": {
+   "listings": 297176,
+   "items": 29793,
+   "summary_bytes": 277348
+  },
+  "eu-114": {
+   "listings": 269688,
+   "items": 27397,
+   "summary_bytes": 250663
+  },
+  "eu-115": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 162
+  },
+  "eu-116": {
+   "listings": 44887,
+   "items": 6346,
+   "summary_bytes": 56712
+  },
+  "eu-117": {
+   "listings": 44312,
+   "items": 6684,
+   "summary_bytes": 58793
+  },
+  "eu-118": "unchanged",
+  "eu-119": {
+   "listings": 43295,
+   "items": 7378,
+   "summary_bytes": 63487
+  },
+  "eu-120": "unchanged",
+  "eu-121": "unchanged",
+  "eu-123": "unchanged",
+  "eu-124": "unchanged",
+  "eu-125": "unchanged",
+  "us-110": "unchanged",
+  "us-111": "unchanged",
+  "us-112": "unchanged",
+  "us-113": "unchanged",
+  "us-114": "unchanged",
+  "us-115": "unchanged",
+  "us-116": "unchanged",
+  "us-117": "unchanged",
+  "us-118": "unchanged",
+  "us-119": "unchanged",
+  "us-120": "unchanged",
+  "us-121": "unchanged",
+  "us-123": "unchanged",
+  "us-124": "unchanged",
+  "us-125": "unchanged"
+ },
+ "errors": [],
+ "items": {
+  "count": 20698,
+  "version": "1.60.1_70399",
+  "lookups": 0,
+  "unknown": 306,
+  "bonus": 115,
+  "bonus_unknown": 0,
+  "icons": {
+   "lookups": 0,
+   "count": 20690
+  }
+ },
+ "cloudkit": {
+  "development": {
+   "records": 10,
+   "requests": 62
+  },
+  "production": {
+   "records": 10,
+   "requests": 62
+  }
+ },
+ "alerts": {
+  "checked": 0,
+  "hits": 0,
+  "active": 0
+ },
+ "feedback": {
+  "records": 0,
+  "new": 0,
+  "issues": 0,
+  "failed": 0
+ },
+ "alerts_prod": {
+  "checked": 1,
+  "hits": 0,
+  "active": 1
+ },
+ "feedback_prod": {
+  "records": 1,
+  "new": 0,
+  "issues": 0,
+  "failed": 0
+ },
+ "requests": 62,
+ "seconds": 583.9
+}
