@@ -142,22 +142,22 @@
    "ts": 1797152400
   },
   "us-110": {
-   "auctions": "Sun, 13 Dec 2026 08:29:51 GMT",
-   "ck_rev": 257,
-   "commodities": "Sun, 13 Dec 2026 08:29:51 GMT",
-   "items": 30007,
-   "listings": 289344,
-   "rev": 257,
-   "ts": 1797148800
+   "auctions": "Sun, 13 Dec 2026 09:29:49 GMT",
+   "ck_rev": 258,
+   "commodities": "Sun, 13 Dec 2026 09:29:49 GMT",
+   "items": 29484,
+   "listings": 280335,
+   "rev": 258,
+   "ts": 1797152400
   },
   "us-111": {
-   "auctions": "Sun, 13 Dec 2026 08:29:52 GMT",
-   "ck_rev": 257,
-   "commodities": "Sun, 13 Dec 2026 08:29:52 GMT",
-   "items": 31776,
-   "listings": 319914,
-   "rev": 257,
-   "ts": 1797148800
+   "auctions": "Sun, 13 Dec 2026 09:29:50 GMT",
+   "ck_rev": 258,
+   "commodities": "Sun, 13 Dec 2026 09:29:50 GMT",
+   "items": 31221,
+   "listings": 306391,
+   "rev": 258,
+   "ts": 1797152400
   },
   "us-112": {
    "auctions": "Sun, 13 Dec 2026 09:29:38 GMT",
@@ -169,22 +169,22 @@
    "ts": 1797152400
   },
   "us-113": {
-   "auctions": "Sun, 13 Dec 2026 08:29:53 GMT",
-   "ck_rev": 257,
-   "commodities": "Sun, 13 Dec 2026 08:29:53 GMT",
-   "items": 33288,
-   "listings": 331562,
-   "rev": 257,
-   "ts": 1797148800
+   "auctions": "Sun, 13 Dec 2026 09:29:51 GMT",
+   "ck_rev": 258,
+   "commodities": "Sun, 13 Dec 2026 09:29:51 GMT",
+   "items": 33067,
+   "listings": 315023,
+   "rev": 258,
+   "ts": 1797152400
   },
   "us-114": {
-   "auctions": "Sun, 13 Dec 2026 08:29:54 GMT",
-   "ck_rev": 257,
-   "commodities": "Sun, 13 Dec 2026 08:29:54 GMT",
-   "items": 32583,
-   "listings": 340021,
-   "rev": 257,
-   "ts": 1797148800
+   "auctions": "Sun, 13 Dec 2026 09:29:52 GMT",
+   "ck_rev": 258,
+   "commodities": "Sun, 13 Dec 2026 09:29:52 GMT",
+   "items": 31991,
+   "listings": 320171,
+   "rev": 258,
+   "ts": 1797152400
   },
   "us-115": {
    "auctions": "Sun, 13 Dec 2026 09:29:38 GMT",
@@ -318,11 +318,11 @@
    "eu-123": 255,
    "eu-124": 255,
    "eu-125": 255,
-   "us-110": 257,
-   "us-111": 257,
+   "us-110": 258,
+   "us-111": 258,
    "us-112": 258,
-   "us-113": 257,
-   "us-114": 257,
+   "us-113": 258,
+   "us-114": 258,
    "us-115": 258,
    "us-116": 258,
    "us-117": 258,
