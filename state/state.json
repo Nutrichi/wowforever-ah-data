@@ -142,22 +142,22 @@
    "ts": 1797238800
   },
   "us-110": {
-   "auctions": "Mon, 14 Dec 2026 08:29:50 GMT",
-   "ck_rev": 281,
-   "commodities": "Mon, 14 Dec 2026 08:29:50 GMT",
-   "items": 29063,
-   "listings": 290289,
-   "rev": 281,
-   "ts": 1797235200
+   "auctions": "Mon, 14 Dec 2026 09:29:48 GMT",
+   "ck_rev": 282,
+   "commodities": "Mon, 14 Dec 2026 09:29:48 GMT",
+   "items": 28417,
+   "listings": 271162,
+   "rev": 282,
+   "ts": 1797238800
   },
   "us-111": {
-   "auctions": "Mon, 14 Dec 2026 08:29:51 GMT",
-   "ck_rev": 281,
-   "commodities": "Mon, 14 Dec 2026 08:29:51 GMT",
-   "items": 30884,
-   "listings": 307601,
-   "rev": 281,
-   "ts": 1797235200
+   "auctions": "Mon, 14 Dec 2026 09:29:49 GMT",
+   "ck_rev": 282,
+   "commodities": "Mon, 14 Dec 2026 09:29:49 GMT",
+   "items": 30138,
+   "listings": 289928,
+   "rev": 282,
+   "ts": 1797238800
   },
   "us-112": {
    "auctions": "Mon, 14 Dec 2026 09:29:38 GMT",
@@ -169,22 +169,22 @@
    "ts": 1797238800
   },
   "us-113": {
-   "auctions": "Mon, 14 Dec 2026 08:29:52 GMT",
-   "ck_rev": 281,
-   "commodities": "Mon, 14 Dec 2026 08:29:52 GMT",
-   "items": 33536,
-   "listings": 309056,
-   "rev": 281,
-   "ts": 1797235200
+   "auctions": "Mon, 14 Dec 2026 09:29:49 GMT",
+   "ck_rev": 282,
+   "commodities": "Mon, 14 Dec 2026 09:29:49 GMT",
+   "items": 32752,
+   "listings": 290423,
+   "rev": 282,
+   "ts": 1797238800
   },
   "us-114": {
-   "auctions": "Mon, 14 Dec 2026 08:29:52 GMT",
-   "ck_rev": 281,
-   "commodities": "Mon, 14 Dec 2026 08:29:52 GMT",
-   "items": 31518,
-   "listings": 315627,
-   "rev": 281,
-   "ts": 1797235200
+   "auctions": "Mon, 14 Dec 2026 09:29:50 GMT",
+   "ck_rev": 282,
+   "commodities": "Mon, 14 Dec 2026 09:29:50 GMT",
+   "items": 30800,
+   "listings": 298324,
+   "rev": 282,
+   "ts": 1797238800
   },
   "us-115": {
    "auctions": "Mon, 14 Dec 2026 09:29:38 GMT",
@@ -318,11 +318,11 @@
    "eu-123": 279,
    "eu-124": 279,
    "eu-125": 279,
-   "us-110": 281,
-   "us-111": 281,
+   "us-110": 282,
+   "us-111": 282,
    "us-112": 282,
-   "us-113": 281,
-   "us-114": 281,
+   "us-113": 282,
+   "us-114": 282,
    "us-115": 282,
    "us-116": 282,
    "us-117": 282,
