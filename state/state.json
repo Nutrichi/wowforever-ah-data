@@ -7,139 +7,139 @@
  "hits_cleaned": 20803,
  "houses": {
   "eu-110": {
-   "auctions": "Wed, 16 Dec 2026 13:02:37 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:37 GMT",
-   "items": 29172,
-   "listings": 279035,
-   "rev": 329,
-   "ts": 1797426000
+   "auctions": "Wed, 16 Dec 2026 14:02:40 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:40 GMT",
+   "items": 29776,
+   "listings": 291095,
+   "rev": 330,
+   "ts": 1797429600
   },
   "eu-111": {
-   "auctions": "Wed, 16 Dec 2026 13:02:38 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:38 GMT",
-   "items": 31097,
-   "listings": 291690,
-   "rev": 329,
-   "ts": 1797426000
+   "auctions": "Wed, 16 Dec 2026 14:02:41 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:41 GMT",
+   "items": 31702,
+   "listings": 304829,
+   "rev": 330,
+   "ts": 1797429600
   },
   "eu-112": {
-   "auctions": "Wed, 16 Dec 2026 13:02:22 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:22 GMT",
+   "auctions": "Wed, 16 Dec 2026 14:02:22 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:22 GMT",
    "items": 0,
    "listings": 0,
-   "rev": 329,
-   "ts": 1797426000
+   "rev": 330,
+   "ts": 1797429600
   },
   "eu-113": {
-   "auctions": "Wed, 16 Dec 2026 13:02:39 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:39 GMT",
-   "items": 29743,
-   "listings": 292890,
-   "rev": 329,
-   "ts": 1797426000
+   "auctions": "Wed, 16 Dec 2026 14:02:41 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:41 GMT",
+   "items": 30360,
+   "listings": 308104,
+   "rev": 330,
+   "ts": 1797429600
   },
   "eu-114": {
-   "auctions": "Wed, 16 Dec 2026 13:02:36 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:36 GMT",
-   "items": 28380,
-   "listings": 276745,
-   "rev": 329,
-   "ts": 1797426000
+   "auctions": "Wed, 16 Dec 2026 14:02:40 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:40 GMT",
+   "items": 28957,
+   "listings": 289314,
+   "rev": 330,
+   "ts": 1797429600
   },
   "eu-115": {
-   "auctions": "Wed, 16 Dec 2026 13:02:22 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:22 GMT",
+   "auctions": "Wed, 16 Dec 2026 14:02:22 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:22 GMT",
    "items": 0,
    "listings": 0,
-   "rev": 329,
-   "ts": 1797426000
+   "rev": 330,
+   "ts": 1797429600
   },
   "eu-116": {
-   "auctions": "Wed, 16 Dec 2026 13:02:25 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:25 GMT",
-   "items": 5984,
-   "listings": 41203,
-   "rev": 329,
-   "ts": 1797426000
+   "auctions": "Wed, 16 Dec 2026 14:02:26 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:26 GMT",
+   "items": 6152,
+   "listings": 44519,
+   "rev": 330,
+   "ts": 1797429600
   },
   "eu-117": {
-   "auctions": "Wed, 16 Dec 2026 13:02:26 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:26 GMT",
-   "items": 6704,
-   "listings": 45131,
-   "rev": 329,
-   "ts": 1797426000
+   "auctions": "Wed, 16 Dec 2026 14:02:26 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:26 GMT",
+   "items": 6952,
+   "listings": 48560,
+   "rev": 330,
+   "ts": 1797429600
   },
   "eu-118": {
-   "auctions": "Wed, 16 Dec 2026 13:02:22 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:22 GMT",
+   "auctions": "Wed, 16 Dec 2026 14:02:22 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:22 GMT",
    "items": 0,
    "listings": 0,
-   "rev": 329,
-   "ts": 1797426000
+   "rev": 330,
+   "ts": 1797429600
   },
   "eu-119": {
-   "auctions": "Wed, 16 Dec 2026 13:02:26 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:26 GMT",
-   "items": 8125,
-   "listings": 49509,
-   "rev": 329,
-   "ts": 1797426000
+   "auctions": "Wed, 16 Dec 2026 14:02:26 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:26 GMT",
+   "items": 8247,
+   "listings": 50914,
+   "rev": 330,
+   "ts": 1797429600
   },
   "eu-120": {
-   "auctions": "Wed, 16 Dec 2026 13:02:24 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:24 GMT",
-   "items": 5640,
-   "listings": 28178,
-   "rev": 329,
-   "ts": 1797426000
+   "auctions": "Wed, 16 Dec 2026 14:02:25 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:25 GMT",
+   "items": 5674,
+   "listings": 29320,
+   "rev": 330,
+   "ts": 1797429600
   },
   "eu-121": {
-   "auctions": "Wed, 16 Dec 2026 13:02:22 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:22 GMT",
-   "items": 630,
-   "listings": 1727,
-   "rev": 329,
-   "ts": 1797426000
+   "auctions": "Wed, 16 Dec 2026 14:02:22 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:22 GMT",
+   "items": 632,
+   "listings": 1794,
+   "rev": 330,
+   "ts": 1797429600
   },
   "eu-123": {
-   "auctions": "Wed, 16 Dec 2026 13:02:25 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:25 GMT",
-   "items": 6355,
-   "listings": 38312,
-   "rev": 329,
-   "ts": 1797426000
+   "auctions": "Wed, 16 Dec 2026 14:02:26 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:26 GMT",
+   "items": 6564,
+   "listings": 40026,
+   "rev": 330,
+   "ts": 1797429600
   },
   "eu-124": {
-   "auctions": "Wed, 16 Dec 2026 13:02:25 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:25 GMT",
-   "items": 6380,
-   "listings": 38611,
-   "rev": 329,
-   "ts": 1797426000
+   "auctions": "Wed, 16 Dec 2026 14:02:26 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:26 GMT",
+   "items": 6595,
+   "listings": 40441,
+   "rev": 330,
+   "ts": 1797429600
   },
   "eu-125": {
-   "auctions": "Wed, 16 Dec 2026 13:02:22 GMT",
-   "ck_rev": 329,
-   "commodities": "Wed, 16 Dec 2026 13:02:22 GMT",
-   "items": 596,
-   "listings": 1445,
-   "rev": 329,
-   "ts": 1797426000
+   "auctions": "Wed, 16 Dec 2026 14:02:22 GMT",
+   "ck_rev": 330,
+   "commodities": "Wed, 16 Dec 2026 14:02:22 GMT",
+   "items": 585,
+   "listings": 1384,
+   "rev": 330,
+   "ts": 1797429600
   },
   "us-110": {
    "auctions": "Wed, 16 Dec 2026 13:32:20 GMT",
@@ -279,9 +279,9 @@
  },
  "items": {
   "checked": "2026-12-16",
-  "ck_rev": 244,
+  "ck_rev": 245,
   "icons_version": "1.60.1_70399",
-  "rev": 244,
+  "rev": 245,
   "version": "1.60.1_70399"
  },
  "prod": {
@@ -363,21 +363,21 @@
   },
   "hits_cleaned": 20803,
   "houses": {
-   "eu-110": 329,
-   "eu-111": 329,
-   "eu-112": 329,
-   "eu-113": 329,
-   "eu-114": 329,
-   "eu-115": 329,
-   "eu-116": 329,
-   "eu-117": 329,
-   "eu-118": 329,
-   "eu-119": 329,
-   "eu-120": 329,
-   "eu-121": 329,
-   "eu-123": 329,
-   "eu-124": 329,
-   "eu-125": 329,
+   "eu-110": 330,
+   "eu-111": 330,
+   "eu-112": 330,
+   "eu-113": 330,
+   "eu-114": 330,
+   "eu-115": 330,
+   "eu-116": 330,
+   "eu-117": 330,
+   "eu-118": 330,
+   "eu-119": 330,
+   "eu-120": 330,
+   "eu-121": 330,
+   "eu-123": 330,
+   "eu-124": 330,
+   "eu-125": 330,
    "us-110": 333,
    "us-111": 333,
    "us-112": 333,
@@ -394,6 +394,6 @@
    "us-124": 333,
    "us-125": 333
   },
-  "items_rev": 244
+  "items_rev": 245
  }
 }
