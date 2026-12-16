@@ -142,22 +142,22 @@
    "ts": 1797404400
   },
   "us-110": {
-   "auctions": "Wed, 16 Dec 2026 06:32:28 GMT",
-   "ck_rev": 326,
-   "commodities": "Wed, 16 Dec 2026 06:32:28 GMT",
-   "items": 29913,
-   "listings": 307868,
-   "rev": 326,
-   "ts": 1797400800
+   "auctions": "Wed, 16 Dec 2026 07:32:25 GMT",
+   "ck_rev": 327,
+   "commodities": "Wed, 16 Dec 2026 07:32:25 GMT",
+   "items": 29465,
+   "listings": 297662,
+   "rev": 327,
+   "ts": 1797404400
   },
   "us-111": {
-   "auctions": "Wed, 16 Dec 2026 06:32:30 GMT",
-   "ck_rev": 326,
-   "commodities": "Wed, 16 Dec 2026 06:32:30 GMT",
-   "items": 32068,
-   "listings": 325248,
-   "rev": 326,
-   "ts": 1797400800
+   "auctions": "Wed, 16 Dec 2026 07:32:26 GMT",
+   "ck_rev": 327,
+   "commodities": "Wed, 16 Dec 2026 07:32:26 GMT",
+   "items": 31721,
+   "listings": 313613,
+   "rev": 327,
+   "ts": 1797404400
   },
   "us-112": {
    "auctions": "Wed, 16 Dec 2026 07:32:12 GMT",
@@ -169,22 +169,22 @@
    "ts": 1797404400
   },
   "us-113": {
-   "auctions": "Wed, 16 Dec 2026 06:32:29 GMT",
-   "ck_rev": 326,
-   "commodities": "Wed, 16 Dec 2026 06:32:29 GMT",
-   "items": 33370,
-   "listings": 314458,
-   "rev": 326,
-   "ts": 1797400800
+   "auctions": "Wed, 16 Dec 2026 07:32:26 GMT",
+   "ck_rev": 327,
+   "commodities": "Wed, 16 Dec 2026 07:32:26 GMT",
+   "items": 32772,
+   "listings": 304185,
+   "rev": 327,
+   "ts": 1797404400
   },
   "us-114": {
-   "auctions": "Wed, 16 Dec 2026 06:32:30 GMT",
-   "ck_rev": 326,
-   "commodities": "Wed, 16 Dec 2026 06:32:30 GMT",
-   "items": 31992,
-   "listings": 333219,
-   "rev": 326,
-   "ts": 1797400800
+   "auctions": "Wed, 16 Dec 2026 07:32:27 GMT",
+   "ck_rev": 327,
+   "commodities": "Wed, 16 Dec 2026 07:32:27 GMT",
+   "items": 31590,
+   "listings": 321431,
+   "rev": 327,
+   "ts": 1797404400
   },
   "us-115": {
    "auctions": "Wed, 16 Dec 2026 07:32:12 GMT",
@@ -279,9 +279,9 @@
  },
  "items": {
   "checked": "2026-12-16",
-  "ck_rev": 234,
+  "ck_rev": 235,
   "icons_version": "1.60.1_70399",
-  "rev": 234,
+  "rev": 235,
   "version": "1.60.1_70399"
  },
  "prod": {
@@ -378,11 +378,11 @@
    "eu-123": 323,
    "eu-124": 323,
    "eu-125": 323,
-   "us-110": 326,
-   "us-111": 326,
+   "us-110": 327,
+   "us-111": 327,
    "us-112": 327,
-   "us-113": 326,
-   "us-114": 326,
+   "us-113": 327,
+   "us-114": 327,
    "us-115": 327,
    "us-116": 327,
    "us-117": 327,
@@ -394,6 +394,6 @@
    "us-124": 327,
    "us-125": 327
   },
-  "items_rev": 234
+  "items_rev": 235
  }
 }
