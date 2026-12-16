@@ -37,7 +37,10 @@ KEEP_RUNS = 5
 SHARDS = 32
 HOURLY_DAYS = 7
 DAILY_DAYS = 90
-MARKET_SHARE = 0.15  # market price: weighted average of the cheapest 15% of the units
+MARKET_SHARE = 0.15  # first guess for the market price: weighted average of the cheapest 15% of the units
+# The market price (Nutri, 16 December 2026): the median of the hourly lowest price over the last 3 days, this hour
+# included. The cheapest 15% was the lowest price for 629 of 824 busy items, so it told nothing new.
+MARKET_DAYS = 3
 
 # Ruleset and faction per house id (Blizzard forum, November 2026; confirmed by the index on 1 December 2026).
 HOUSES = {
@@ -123,8 +126,16 @@ def shard_of(key: str) -> int:
     return int(key.split(':')[0]) % SHARDS
 
 
+def median_low(values: list[int]) -> int:
+    ordered = sorted(values)
+    return ordered[(len(ordered) - 1) // 2]
+
+
 def update_history(base: Path, summary: dict, ts: int) -> None:
-    """Hourly points for 7 days and one point per day for 90 days, split in shards by item id."""
+    """Hourly points for 7 days and one point per day for 90 days, split in shards by item id.
+    Also sets the market price of every row in the summary (index 1) to the median of the hourly lowest price over the
+    last MARKET_DAYS days, this hour included, so call it before the summary is written."""
+    market_cut = ts - MARKET_DAYS * 86400
     hour_cut = ts - HOURLY_DAYS * 86400
     day = ts - ts % 86400
     day_cut = day - DAILY_DAYS * 86400
@@ -135,7 +146,11 @@ def update_history(base: Path, summary: dict, ts: int) -> None:
         rows = by_shard.get(shard, {})
         hourly = read_gz(base / 'hourly' / f'{shard}.json.gz', {})
         for key, row in rows.items():
-            hourly.setdefault(key, []).append([ts, row[0], row[1], row[3]])
+            pts = hourly.setdefault(key, [])
+            lows = [p[1] for p in pts if market_cut < p[0] < ts and p[1] > 0] + [row[0]]
+            row[1] = median_low(lows)
+            pts[:] = [p for p in pts if p[0] != ts]  # a second run in the same hour replaces its point
+            pts.append([ts, row[0], row[1], row[3]])
         hourly = {k: [p for p in v if p[0] > hour_cut] for k, v in hourly.items()}
         write_gz(base / 'hourly' / f'{shard}.json.gz', {k: v for k, v in hourly.items() if v})
         # daily: [day, lowest min price, average market price, last units, scans]
@@ -370,12 +385,12 @@ def main() -> int:
             ts -= ts % 3600  # one point per hour
             ruleset, faction = HOUSES.get(hid, ('unknown', 'unknown'))
             house_dir = out / region / str(hid)
+            update_history(house_dir, summary, ts)  # first: it sets the market price in the summary
             size = write_gz(house_dir / 'summary.json.gz', {
                 'region': region, 'house': hid, 'ruleset': ruleset, 'faction': faction,
                 'published': got['auctions'][2], 'ts': ts,
                 'fields': ['minp', 'mkt', 'med', 'qty', 'n'], 'items': summary,
             })
-            update_history(house_dir, summary, ts)
             st.update(auctions=got['auctions'][2], commodities=got['commodities'][2])
             st.update(listings=len(auctions) + len(commodities), items=len(summary), ts=ts, rev=st.get('rev', 0) + 1)
             report['houses'][key] = {'listings': st['listings'], 'items': len(summary), 'summary_bytes': size}
