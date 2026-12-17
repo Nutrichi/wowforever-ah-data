@@ -2,7 +2,7 @@
  "alerts": {},
  "feedback": {
   "done": [],
-  "last": 1797476192
+  "last": 1797479525
  },
  "hits_cleaned": 20804,
  "houses": {
@@ -142,22 +142,22 @@
    "ts": 1797476400
   },
   "us-110": {
-   "auctions": "Thu, 17 Dec 2026 02:32:35 GMT",
-   "ck_rev": 346,
-   "commodities": "Thu, 17 Dec 2026 02:32:35 GMT",
-   "items": 28369,
-   "listings": 260076,
-   "rev": 346,
-   "ts": 1797472800
+   "auctions": "Thu, 17 Dec 2026 03:32:36 GMT",
+   "ck_rev": 347,
+   "commodities": "Thu, 17 Dec 2026 03:32:35 GMT",
+   "items": 28363,
+   "listings": 270285,
+   "rev": 347,
+   "ts": 1797476400
   },
   "us-111": {
-   "auctions": "Thu, 17 Dec 2026 02:32:37 GMT",
-   "ck_rev": 346,
-   "commodities": "Thu, 17 Dec 2026 02:32:37 GMT",
-   "items": 30300,
-   "listings": 292463,
-   "rev": 346,
-   "ts": 1797472800
+   "auctions": "Thu, 17 Dec 2026 03:32:39 GMT",
+   "ck_rev": 347,
+   "commodities": "Thu, 17 Dec 2026 03:32:39 GMT",
+   "items": 30834,
+   "listings": 311705,
+   "rev": 347,
+   "ts": 1797476400
   },
   "us-112": {
    "auctions": "Thu, 17 Dec 2026 03:32:12 GMT",
@@ -169,22 +169,22 @@
    "ts": 1797476400
   },
   "us-113": {
-   "auctions": "Thu, 17 Dec 2026 02:32:36 GMT",
-   "ck_rev": 346,
-   "commodities": "Thu, 17 Dec 2026 02:32:36 GMT",
-   "items": 32000,
-   "listings": 282569,
-   "rev": 346,
-   "ts": 1797472800
+   "auctions": "Thu, 17 Dec 2026 03:32:38 GMT",
+   "ck_rev": 347,
+   "commodities": "Thu, 17 Dec 2026 03:32:38 GMT",
+   "items": 32555,
+   "listings": 298064,
+   "rev": 347,
+   "ts": 1797476400
   },
   "us-114": {
-   "auctions": "Thu, 17 Dec 2026 02:32:38 GMT",
-   "ck_rev": 346,
-   "commodities": "Thu, 17 Dec 2026 02:32:38 GMT",
-   "items": 30408,
-   "listings": 297308,
-   "rev": 346,
-   "ts": 1797472800
+   "auctions": "Thu, 17 Dec 2026 03:32:40 GMT",
+   "ck_rev": 347,
+   "commodities": "Thu, 17 Dec 2026 03:32:40 GMT",
+   "items": 31226,
+   "listings": 313141,
+   "rev": 347,
+   "ts": 1797476400
   },
   "us-115": {
    "auctions": "Thu, 17 Dec 2026 03:32:12 GMT",
@@ -378,11 +378,11 @@
    "eu-123": 343,
    "eu-124": 343,
    "eu-125": 343,
-   "us-110": 346,
-   "us-111": 346,
+   "us-110": 347,
+   "us-111": 347,
    "us-112": 347,
-   "us-113": 346,
-   "us-114": 346,
+   "us-113": 347,
+   "us-114": 347,
    "us-115": 347,
    "us-116": 347,
    "us-117": 347,

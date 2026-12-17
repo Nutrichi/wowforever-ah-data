@@ -1,5 +1,5 @@
 {
- "started": "2026-12-17T03:30:57+01:00",
+ "started": "2026-12-17T04:47:11+01:00",
  "houses": {
   "eu-110": "unchanged",
   "eu-111": "unchanged",
@@ -16,11 +16,27 @@
   "eu-123": "unchanged",
   "eu-124": "unchanged",
   "eu-125": "unchanged",
-  "us-110": "unchanged",
-  "us-111": "unchanged",
+  "us-110": {
+   "listings": 270285,
+   "items": 28363,
+   "summary_bytes": 315885
+  },
+  "us-111": {
+   "listings": 311705,
+   "items": 30834,
+   "summary_bytes": 340380
+  },
   "us-112": "unchanged",
-  "us-113": "unchanged",
-  "us-114": "unchanged",
+  "us-113": {
+   "listings": 298064,
+   "items": 32555,
+   "summary_bytes": 360860
+  },
+  "us-114": {
+   "listings": 313141,
+   "items": 31226,
+   "summary_bytes": 346704
+  },
   "us-115": "unchanged",
   "us-116": "unchanged",
   "us-117": "unchanged",
@@ -37,8 +53,8 @@
   "count": 20698,
   "version": "1.60.1_70399",
   "lookups": 0,
-  "unknown": 314,
-  "bonus": 121,
+  "unknown": 316,
+  "bonus": 122,
   "bonus_unknown": 0,
   "icons": {
    "lookups": 0,
@@ -47,28 +63,33 @@
  },
  "cloudkit": {
   "development": {
-   "records": 0,
-   "requests": 0
+   "records": 5,
+   "requests": 29
   },
   "production": {
-   "records": 0,
-   "requests": 0
+   "records": 5,
+   "requests": 28
   }
  },
  "alerts": {
   "checked": 0,
-  "hits": 0
+  "hits": 0,
+  "active": 0
  },
  "feedback": {
-  "skipped": "checked less than an hour ago"
+  "records": 0,
+  "new": 0,
+  "issues": 0,
+  "failed": 0
  },
  "alerts_prod": {
-  "checked": 0,
-  "hits": 0
+  "checked": 7,
+  "hits": 0,
+  "active": 17
  },
  "feedback_prod": {
   "skipped": "checked less than an hour ago"
  },
  "requests": 62,
- "seconds": 27.3
+ "seconds": 423.1
 }
