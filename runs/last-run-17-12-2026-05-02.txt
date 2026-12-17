@@ -1,0 +1,127 @@
+{
+ "started": "2026-12-17T05:02:23+01:00",
+ "houses": {
+  "eu-110": "unchanged",
+  "eu-111": "unchanged",
+  "eu-112": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 163
+  },
+  "eu-113": "unchanged",
+  "eu-114": {
+   "listings": 274984,
+   "items": 29349,
+   "summary_bytes": 325343
+  },
+  "eu-115": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 161
+  },
+  "eu-116": {
+   "listings": 45189,
+   "items": 6408,
+   "summary_bytes": 65278
+  },
+  "eu-117": {
+   "listings": 49818,
+   "items": 7227,
+   "summary_bytes": 72386
+  },
+  "eu-118": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 167
+  },
+  "eu-119": {
+   "listings": 48050,
+   "items": 7996,
+   "summary_bytes": 79151
+  },
+  "eu-120": {
+   "listings": 27880,
+   "items": 5316,
+   "summary_bytes": 51895
+  },
+  "eu-121": {
+   "listings": 1988,
+   "items": 643,
+   "summary_bytes": 6182
+  },
+  "eu-123": {
+   "listings": 36865,
+   "items": 6679,
+   "summary_bytes": 66478
+  },
+  "eu-124": {
+   "listings": 38531,
+   "items": 6557,
+   "summary_bytes": 64729
+  },
+  "eu-125": {
+   "listings": 1318,
+   "items": 581,
+   "summary_bytes": 5526
+  },
+  "us-110": "unchanged",
+  "us-111": "unchanged",
+  "us-112": "unchanged",
+  "us-113": "unchanged",
+  "us-114": "unchanged",
+  "us-115": "unchanged",
+  "us-116": "unchanged",
+  "us-117": "unchanged",
+  "us-118": "unchanged",
+  "us-119": "unchanged",
+  "us-120": "unchanged",
+  "us-121": "unchanged",
+  "us-123": "unchanged",
+  "us-124": "unchanged",
+  "us-125": "unchanged"
+ },
+ "errors": [],
+ "items": {
+  "count": 20698,
+  "version": "1.60.1_70399",
+  "lookups": 0,
+  "unknown": 316,
+  "bonus": 122,
+  "bonus_unknown": 0,
+  "icons": {
+   "lookups": 0,
+   "count": 20690
+  }
+ },
+ "cloudkit": {
+  "development": {
+   "records": 13,
+   "requests": 76
+  },
+  "production": {
+   "records": 13,
+   "requests": 77
+  }
+ },
+ "alerts": {
+  "checked": 0,
+  "hits": 0,
+  "active": 0
+ },
+ "feedback": {
+  "skipped": "checked less than an hour ago"
+ },
+ "alerts_prod": {
+  "checked": 0,
+  "hits": 0,
+  "active": 17
+ },
+ "feedback_prod": {
+  "records": 1,
+  "new": 0,
+  "issues": 0,
+  "failed": 0
+ },
+ "requests": 62,
+ "seconds": 331.0
+}
