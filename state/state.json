@@ -7,22 +7,22 @@
  "hits_cleaned": 20806,
  "houses": {
   "eu-110": {
-   "auctions": "Sat, 19 Dec 2026 03:02:34 GMT",
-   "ck_rev": 390,
-   "commodities": "Sat, 19 Dec 2026 03:02:34 GMT",
-   "items": 31058,
-   "listings": 324333,
-   "rev": 390,
-   "ts": 1797649200
+   "auctions": "Sat, 19 Dec 2026 04:02:32 GMT",
+   "ck_rev": 391,
+   "commodities": "Sat, 19 Dec 2026 04:02:32 GMT",
+   "items": 29872,
+   "listings": 294677,
+   "rev": 391,
+   "ts": 1797652800
   },
   "eu-111": {
-   "auctions": "Sat, 19 Dec 2026 03:02:34 GMT",
-   "ck_rev": 390,
-   "commodities": "Sat, 19 Dec 2026 03:02:34 GMT",
-   "items": 32703,
-   "listings": 332379,
-   "rev": 390,
-   "ts": 1797649200
+   "auctions": "Sat, 19 Dec 2026 04:02:33 GMT",
+   "ck_rev": 391,
+   "commodities": "Sat, 19 Dec 2026 04:02:33 GMT",
+   "items": 31655,
+   "listings": 302219,
+   "rev": 391,
+   "ts": 1797652800
   },
   "eu-112": {
    "auctions": "Sat, 19 Dec 2026 04:02:22 GMT",
@@ -279,9 +279,9 @@
  },
  "items": {
   "checked": "2026-12-19",
-  "ck_rev": 271,
+  "ck_rev": 272,
   "icons_version": "1.60.1_70399",
-  "rev": 271,
+  "rev": 272,
   "version": "1.60.1_70399"
  },
  "prod": {
@@ -312,7 +312,7 @@
    },
    "40753C48-7230-4EDE-A1A5-8E12D807F63C": {
     "last": 1797650857,
-    "on": true
+    "on": false
    },
    "458C319B-75ED-476C-B3D2-263C444378BC": {
     "last": 0,
@@ -363,8 +363,8 @@
   },
   "hits_cleaned": 20806,
   "houses": {
-   "eu-110": 390,
-   "eu-111": 390,
+   "eu-110": 391,
+   "eu-111": 391,
    "eu-112": 391,
    "eu-113": 391,
    "eu-114": 391,
@@ -394,6 +394,6 @@
    "us-124": 395,
    "us-125": 395
   },
-  "items_rev": 271
+  "items_rev": 272
  }
 }
