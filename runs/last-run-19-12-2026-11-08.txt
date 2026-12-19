@@ -1,0 +1,142 @@
+{
+ "started": "2026-12-19T11:08:17+01:00",
+ "houses": {
+  "eu-110": {
+   "listings": 239204,
+   "items": 26266,
+   "summary_bytes": 295713
+  },
+  "eu-111": {
+   "listings": 240111,
+   "items": 27665,
+   "summary_bytes": 307657
+  },
+  "eu-112": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 164
+  },
+  "eu-113": {
+   "listings": 248215,
+   "items": 26992,
+   "summary_bytes": 304011
+  },
+  "eu-114": {
+   "listings": 254112,
+   "items": 27033,
+   "summary_bytes": 300514
+  },
+  "eu-115": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 162
+  },
+  "eu-116": {
+   "listings": 34981,
+   "items": 5313,
+   "summary_bytes": 54794
+  },
+  "eu-117": {
+   "listings": 39777,
+   "items": 6316,
+   "summary_bytes": 63872
+  },
+  "eu-118": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 168
+  },
+  "eu-119": {
+   "listings": 43748,
+   "items": 7844,
+   "summary_bytes": 77512
+  },
+  "eu-120": {
+   "listings": 29298,
+   "items": 5582,
+   "summary_bytes": 54302
+  },
+  "eu-121": {
+   "listings": 1650,
+   "items": 642,
+   "summary_bytes": 5976
+  },
+  "eu-123": {
+   "listings": 32231,
+   "items": 5987,
+   "summary_bytes": 60094
+  },
+  "eu-124": {
+   "listings": 33878,
+   "items": 6030,
+   "summary_bytes": 60112
+  },
+  "eu-125": {
+   "listings": 1326,
+   "items": 540,
+   "summary_bytes": 5201
+  },
+  "us-110": "unchanged",
+  "us-111": "unchanged",
+  "us-112": "unchanged",
+  "us-113": "unchanged",
+  "us-114": "unchanged",
+  "us-115": "unchanged",
+  "us-116": "unchanged",
+  "us-117": "unchanged",
+  "us-118": "unchanged",
+  "us-119": "unchanged",
+  "us-120": "unchanged",
+  "us-121": "unchanged",
+  "us-123": "unchanged",
+  "us-124": "unchanged",
+  "us-125": "unchanged"
+ },
+ "errors": [],
+ "items": {
+  "count": 20698,
+  "version": "1.60.1_70399",
+  "lookups": 0,
+  "unknown": 349,
+  "bonus": 123,
+  "bonus_unknown": 0,
+  "icons": {
+   "lookups": 0,
+   "count": 20690
+  }
+ },
+ "cloudkit": {
+  "development": {
+   "records": 16,
+   "requests": 95
+  },
+  "production": {
+   "records": 16,
+   "requests": 95
+  }
+ },
+ "alerts": {
+  "checked": 0,
+  "hits": 0,
+  "active": 0
+ },
+ "feedback": {
+  "records": 0,
+  "new": 0,
+  "issues": 0,
+  "failed": 0
+ },
+ "alerts_prod": {
+  "checked": 10,
+  "hits": 0,
+  "active": 17
+ },
+ "feedback_prod": {
+  "records": 1,
+  "new": 0,
+  "issues": 0,
+  "failed": 0
+ },
+ "requests": 62,
+ "seconds": 758.3
+}
