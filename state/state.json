@@ -133,13 +133,13 @@
    "ts": 1797811200
   },
   "eu-125": {
-   "auctions": "Mon, 21 Dec 2026 00:02:22 GMT",
-   "ck_rev": 435,
-   "commodities": "Mon, 21 Dec 2026 00:02:22 GMT",
-   "items": 628,
-   "listings": 1683,
-   "rev": 435,
-   "ts": 1797811200
+   "auctions": "Mon, 21 Dec 2026 01:02:22 GMT",
+   "ck_rev": 436,
+   "commodities": "Mon, 21 Dec 2026 01:02:22 GMT",
+   "items": 614,
+   "listings": 1514,
+   "rev": 436,
+   "ts": 1797814800
   },
   "us-110": {
    "auctions": "Mon, 21 Dec 2026 00:32:28 GMT",
@@ -377,7 +377,7 @@
    "eu-121": 435,
    "eu-123": 435,
    "eu-124": 435,
-   "eu-125": 435,
+   "eu-125": 436,
    "us-110": 440,
    "us-111": 440,
    "us-112": 440,
