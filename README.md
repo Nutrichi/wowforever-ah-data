@@ -15,6 +15,7 @@ daily) and one `Meta` record.
 * `pipeline/feedback.py`: once an hour, feedback sent from the app becomes an issue in the private app repository.
   The content of a feedback never appears in the logs or in this repository.
 * `pipeline/cloudkit.py`: CloudKit Web Services client (server-to-server key, standard library plus `openssl`).
+* `pipeline/site_prices.py`: `state/site-prices.json`, the materials of the Taldramir tool on wowforever.be.
 * `schema/cloudkit.ckdb`: the CloudKit schema (import it in the CloudKit Console).
 * `pipeline/check_api.py`: monthly check that the Forever API still has the shape the pipeline expects.
 * `state/state.json`: when Blizzard last published each house.

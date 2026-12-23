@@ -26,6 +26,7 @@ from feedback import feedback_to_issues
 from cloudkit import CloudKit, CloudKitError
 from items import fetch_icons, fetch_items, lookup_icons, lookup_missing, static_version
 from bonus import fetch_bonus_names
+from site_prices import write_site_prices
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / 'state' / 'state.json'
@@ -399,6 +400,11 @@ def main() -> int:
         update_items(api, out, state, now, report)
     except (RuntimeError, OSError, ValueError, KeyError) as e:
         report['errors'].append(f'items: {e}')
+
+    try:  # the Taldramir tool on wowforever.be; whatever goes wrong here never touches the run of the app
+        report['site_prices'] = write_site_prices(LADDERS, {k: st.get('auctions') for k, st in state['houses'].items()})
+    except Exception as e:  # noqa: BLE001
+        report['site_prices'] = f'error: {e}'[:200]
 
     # meta: every house with its ruleset, faction and last update, for the app
     meta = {'updated': int(time.time()), 'houses': []}
