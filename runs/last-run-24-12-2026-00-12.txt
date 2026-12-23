@@ -1,5 +1,5 @@
 {
- "started": "2026-12-23T22:56:43+01:00",
+ "started": "2026-12-24T00:12:53+01:00",
  "houses": {
   "eu-110": "unchanged",
   "eu-111": "unchanged",
@@ -34,7 +34,7 @@
  },
  "errors": [],
  "items": {
-  "count": 20703,
+  "count": 20704,
   "version": "1.60.1_70399",
   "lookups": 0,
   "unknown": 368,
@@ -42,7 +42,7 @@
   "bonus_unknown": 0,
   "icons": {
    "lookups": 0,
-   "count": 20695
+   "count": 20696
   }
  },
  "site_prices": 0,
@@ -70,6 +70,6 @@
  "feedback_prod": {
   "skipped": "checked less than an hour ago"
  },
- "requests": 62,
- "seconds": 23.6
+ "requests": 63,
+ "seconds": 26.6
 }
