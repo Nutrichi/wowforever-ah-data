@@ -2,7 +2,7 @@
  "alerts": {},
  "feedback": {
   "done": [],
-  "last": 1798150064
+  "last": 1798153720
  },
  "hits_cleaned": 20811,
  "houses": {
@@ -278,7 +278,7 @@
   }
  },
  "items": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-25",
   "ck_rev": 390,
   "icons_version": "1.60.1_70399",
   "rev": 390,
