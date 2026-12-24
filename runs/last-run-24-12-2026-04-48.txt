@@ -1,5 +1,5 @@
 {
- "started": "2026-12-24T03:31:40+01:00",
+ "started": "2026-12-24T04:48:06+01:00",
  "houses": {
   "eu-110": "unchanged",
   "eu-111": "unchanged",
@@ -34,26 +34,26 @@
  },
  "errors": [],
  "items": {
-  "count": 20704,
+  "count": 20705,
   "version": "1.60.1_70399",
   "lookups": 0,
-  "unknown": 372,
+  "unknown": 371,
   "bonus": 127,
   "bonus_unknown": 0,
   "icons": {
    "lookups": 0,
-   "count": 20696
+   "count": 20697
   }
  },
  "site_prices": 0,
  "cloudkit": {
   "development": {
    "records": 0,
-   "requests": 0
+   "requests": 1
   },
   "production": {
    "records": 0,
-   "requests": 1
+   "requests": 0
   }
  },
  "alerts": {
@@ -61,18 +61,18 @@
   "hits": 0
  },
  "feedback": {
-  "skipped": "checked less than an hour ago"
+  "records": 0,
+  "new": 0,
+  "issues": 0,
+  "failed": 0
  },
  "alerts_prod": {
   "checked": 0,
   "hits": 0
  },
  "feedback_prod": {
-  "records": 1,
-  "new": 0,
-  "issues": 0,
-  "failed": 0
+  "skipped": "checked less than an hour ago"
  },
  "requests": 62,
- "seconds": 26.6
+ "seconds": 25.9
 }
