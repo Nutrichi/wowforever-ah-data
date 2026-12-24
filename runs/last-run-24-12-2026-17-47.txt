@@ -1,5 +1,5 @@
 {
- "started": "2026-12-24T16:30:35+01:00",
+ "started": "2026-12-24T17:47:17+01:00",
  "houses": {
   "eu-110": "unchanged",
   "eu-111": "unchanged",
@@ -37,7 +37,7 @@
   "count": 20705,
   "version": "1.60.1_70399",
   "lookups": 0,
-  "unknown": 368,
+  "unknown": 369,
   "bonus": 127,
   "bonus_unknown": 0,
   "icons": {
@@ -53,7 +53,7 @@
   },
   "production": {
    "records": 0,
-   "requests": 0
+   "requests": 1
   }
  },
  "alerts": {
@@ -68,8 +68,11 @@
   "hits": 0
  },
  "feedback_prod": {
-  "skipped": "checked less than an hour ago"
+  "records": 1,
+  "new": 0,
+  "issues": 0,
+  "failed": 0
  },
  "requests": 62,
- "seconds": 27.9
+ "seconds": 26.4
 }
