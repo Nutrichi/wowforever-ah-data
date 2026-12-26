@@ -11,7 +11,7 @@ daily) and one `Meta` record.
 * `pipeline/run.py`: one run (Python standard library only).
 * Rhythm: every run starts the next one about 15 minutes after it started (GitHub's own schedule never fired for this
   repository); the cron stays as a backup, and a run that cannot start the next one opens an issue.
-* `pipeline/alerts.py`: price alerts from the app (Alert records in, Hit records out; Apple sends the push).
+* `pipeline/alerts.py`: price alerts from the app (Alert records in, Hit records out; Apple sends the push). Push texts in six languages, by the `language` of the alert.
 * `pipeline/feedback.py`: once an hour, feedback sent from the app becomes an issue in the private app repository.
   The content of a feedback never appears in the logs or in this repository.
 * `pipeline/cloudkit.py`: CloudKit Web Services client (server-to-server key, standard library plus `openssl`).

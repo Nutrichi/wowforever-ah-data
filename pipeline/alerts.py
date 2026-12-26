@@ -19,10 +19,48 @@ HIT_DAYS = 7
 NAMES = {'normal': 'Normal', 'pvp': 'PvP', 'rp': 'RP', 'rppvp': 'RP-PvP', 'hardcore': 'Hardcore',
          'alliance': 'Alliance', 'horde': 'Horde', 'blackwater': 'Blackwater'}
 
+# Push texts per language (Nutri, 26 December 2026), in the words of the app (translations/ui.txt in the app repo).
+# The alert carries the language of the app; anything else gets English. Item names stay English, as in the game.
+TEXTS = {
+    'en': {'down': 'Down to {price} on {house} (your line: {line}).',
+           'up': 'Up to {price} on {house} (your line: {line}).',
+           'enough': 'At least {n} listed at or below {line} on {house}.',
+           'few': 'Fewer than {n} left below {line} on {house}.'},
+    'nl': {'down': 'Gezakt naar {price} op {house} (jouw grens: {line}).',
+           'up': 'Gestegen naar {price} op {house} (jouw grens: {line}).',
+           'enough': 'Minstens {n} aangeboden voor {line} of minder op {house}.',
+           'few': 'Nog minder dan {n} onder {line} op {house}.'},
+    'de': {'down': 'Auf {price} gesunken, {house} (deine Grenze: {line}).',
+           'up': 'Auf {price} gestiegen, {house} (deine Grenze: {line}).',
+           'enough': 'Mindestens {n} für {line} oder weniger angeboten, {house}.',
+           'few': 'Weniger als {n} unter {line} übrig, {house}.'},
+    'fr': {'down': 'Descendu à {price} sur {house} (votre seuil : {line}).',
+           'up': 'Monté à {price} sur {house} (votre seuil : {line}).',
+           'enough': 'Au moins {n} en vente à {line} ou moins sur {house}.',
+           'few': 'Il en reste moins de {n} sous {line} sur {house}.'},
+    'es': {'down': 'Ha bajado a {price} en {house} (tu límite: {line}).',
+           'up': 'Ha subido a {price} en {house} (tu límite: {line}).',
+           'enough': 'Al menos {n} en venta a {line} o menos en {house}.',
+           'few': 'Quedan menos de {n} por debajo de {line} en {house}.'},
+    'it': {'down': 'Sceso a {price} su {house} (la tua soglia: {line}).',
+           'up': 'Salito a {price} su {house} (la tua soglia: {line}).',
+           'enough': 'Almeno {n} in vendita a {line} o meno su {house}.',
+           'few': 'Ne restano meno di {n} sotto {line} su {house}.'},
+}
+NAMES_IN = {'de': {'alliance': 'Allianz'}, 'es': {'alliance': 'Alianza', 'horde': 'Horda'},
+            'it': {'normal': 'Normale', 'alliance': 'Alleanza', 'horde': 'Orda'}}
+# Between thousands; a narrow no-break space in French.
+THOUSANDS = {'nl': '.', 'de': '.', 'es': '.', 'it': '.', 'fr': '\u202f'}
 
-def money(copper: int) -> str:
+
+def money(copper: int, lang: str = 'en') -> str:
+    """The same notation as Coins.text in the app: "1g 20s", "3g 54s 10c", "12,000g"."""
     g, s, c = copper // 10000, (copper // 100) % 100, copper % 100
-    parts = ([f'{g:,}g'] if g else []) + ([f'{s}s'] if g or s else []) + ([f'{c}c'] if g < 100 else [])
+    parts = [f'{g:,}g'.replace(',', THOUSANDS.get(lang, ','))] if g else []
+    if s and g < 10000:
+        parts.append(f'{s}s')
+    if (c and g < 100) or not copper:
+        parts.append(f'{c}c')
     return ' '.join(parts)
 
 
@@ -43,6 +81,16 @@ def nth_price(ladder: list, n: int) -> int | None:
 
 def field(record: dict, name: str, default=None):
     return (record.get('fields', {}).get(name) or {}).get('value', default)
+
+
+def push_text(language, region: str, ruleset, faction, price: int, line: int, below: bool, n: int) -> str:
+    lang = str(language or 'en').lower().replace('_', '-').split('-')[0]
+    if lang not in TEXTS:
+        lang = 'en'
+    names = NAMES | NAMES_IN.get(lang, {})
+    house = ' '.join(x for x in (region.upper(), names.get(ruleset), names.get(faction)) if x)
+    kind = ('down' if below else 'up') if n == 1 else ('enough' if below else 'few')
+    return TEXTS[lang][kind].format(price=money(price, lang), line=money(line, lang), house=house, n=n)
 
 
 def check_alerts(ck: CloudKit, out: Path, state: dict, houses: list[str], read_summary, ladders=None) -> dict:
@@ -84,18 +132,14 @@ def check_alerts(ck: CloudKit, out: Path, state: dict, houses: list[str], read_s
             before = memory.get(name, {})
             if on and not before.get('on') and now - before.get('last', 0) >= MIN_GAP:
                 item_name = field(alert, 'itemName') or f'Item {item}'
-                house = f"{key.split('-')[0].upper()} {NAMES.get(field(alert, 'ruleset'), '')} " \
-                        f"{NAMES.get(field(alert, 'faction'), '')}".strip()
                 user = field(alert, 'user') or {}
                 hits.append({'recordType': 'Hit', 'recordName': f'hit-{name}-{now}', 'fields': {
                     'user': {'recordName': user.get('recordName'), 'action': 'NONE'},
                     'alert': name, 'itemKey': item, 'itemName': item_name,
                     'region': key.split('-')[0], 'house': int(key.split('-')[1]), 'price': price, 'ts': now,
                     'title': item_name,
-                    'text': (f"{'Down to' if below else 'Up to'} {money(price)} on {house} "
-                             f"(your line: {money(line)})." if n == 1 else
-                             f"{n} {'at or below' if below else 'no longer below'} {money(line)} on {house} "
-                             f"(the {n}th cheapest: {money(price)})."),
+                    'text': push_text(field(alert, 'language'), key.split('-')[0], field(alert, 'ruleset'),
+                                      field(alert, 'faction'), price, line, below, n),
                 }})
                 memory[name] = {'on': True, 'last': now}
             else:
