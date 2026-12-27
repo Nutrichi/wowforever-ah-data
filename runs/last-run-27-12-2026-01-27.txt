@@ -1,0 +1,191 @@
+{
+ "started": "2026-12-27T01:27:18+01:00",
+ "houses": {
+  "eu-110": {
+   "listings": 349980,
+   "items": 32641,
+   "summary_bytes": 371538
+  },
+  "eu-111": {
+   "listings": 396071,
+   "items": 33510,
+   "summary_bytes": 377319
+  },
+  "eu-112": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 164
+  },
+  "eu-113": {
+   "listings": 368751,
+   "items": 33214,
+   "summary_bytes": 378005
+  },
+  "eu-114": {
+   "listings": 370599,
+   "items": 34207,
+   "summary_bytes": 385687
+  },
+  "eu-115": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 163
+  },
+  "eu-116": {
+   "listings": 49596,
+   "items": 6810,
+   "summary_bytes": 69213
+  },
+  "eu-117": {
+   "listings": 62968,
+   "items": 8002,
+   "summary_bytes": 81398
+  },
+  "eu-118": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 168
+  },
+  "eu-119": {
+   "listings": 60378,
+   "items": 9455,
+   "summary_bytes": 94402
+  },
+  "eu-120": {
+   "listings": 32594,
+   "items": 6282,
+   "summary_bytes": 61144
+  },
+  "eu-121": {
+   "listings": 1990,
+   "items": 704,
+   "summary_bytes": 6533
+  },
+  "eu-123": {
+   "listings": 42817,
+   "items": 7336,
+   "summary_bytes": 73731
+  },
+  "eu-124": {
+   "listings": 44791,
+   "items": 7287,
+   "summary_bytes": 71585
+  },
+  "eu-125": {
+   "listings": 1448,
+   "items": 574,
+   "summary_bytes": 5471
+  },
+  "us-110": {
+   "listings": 263284,
+   "items": 27721,
+   "summary_bytes": 308317
+  },
+  "us-111": {
+   "listings": 293055,
+   "items": 30242,
+   "summary_bytes": 334673
+  },
+  "us-112": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 165
+  },
+  "us-113": {
+   "listings": 281219,
+   "items": 30915,
+   "summary_bytes": 341863
+  },
+  "us-114": {
+   "listings": 301235,
+   "items": 31501,
+   "summary_bytes": 351210
+  },
+  "us-115": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 163
+  },
+  "us-116": {
+   "listings": 32645,
+   "items": 5385,
+   "summary_bytes": 54156
+  },
+  "us-117": {
+   "listings": 45780,
+   "items": 7074,
+   "summary_bytes": 69518
+  },
+  "us-118": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 169
+  },
+  "us-119": {
+   "listings": 79801,
+   "items": 11596,
+   "summary_bytes": 115970
+  },
+  "us-120": {
+   "listings": 54772,
+   "items": 9186,
+   "summary_bytes": 89711
+  },
+  "us-121": {
+   "listings": 2701,
+   "items": 950,
+   "summary_bytes": 8685
+  },
+  "us-123": {
+   "listings": 70168,
+   "items": 10801,
+   "summary_bytes": 108015
+  },
+  "us-124": {
+   "listings": 70378,
+   "items": 11263,
+   "summary_bytes": 113706
+  },
+  "us-125": {
+   "listings": 2834,
+   "items": 964,
+   "summary_bytes": 9414
+  }
+ },
+ "errors": [
+  "cloudkit production: <urlopen error [Errno 104] Connection reset by peer>"
+ ],
+ "items": {
+  "count": 20705,
+  "version": "1.60.1_70399",
+  "lookups": 0,
+  "unknown": 375,
+  "bonus": 127,
+  "bonus_unknown": 0,
+  "icons": {
+   "lookups": 0,
+   "count": 20697
+  }
+ },
+ "site_prices": 30,
+ "cloudkit": {
+  "development": {
+   "records": 31,
+   "requests": 189
+  }
+ },
+ "alerts": {
+  "checked": 0,
+  "hits": 0,
+  "active": 0,
+  "deleted_hits": 0
+ },
+ "feedback": {
+  "records": 0,
+  "new": 0,
+  "issues": 0,
+  "failed": 0
+ },
+ "requests": 62,
+ "seconds": 793.8
+}
