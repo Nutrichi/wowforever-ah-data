@@ -31,7 +31,11 @@ jobs:
     steps:
       - name: Note the start
         run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
+      # The newest main, not the commit of the moment the run was queued: a run that waited would work on old state
+      # and its push would conflict (27 December 2026).
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

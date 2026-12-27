@@ -10,6 +10,7 @@ from __future__ import annotations
 import base64
 import datetime as dt
 import hashlib
+import http.client
 import json
 import os
 import subprocess
@@ -20,6 +21,10 @@ import urllib.request
 
 CONTAINER = 'iCloud.be.lvit.wowforever.auctionhouse'
 HOST = 'https://api.apple-cloudkit.com'
+
+
+# A dropped or refused connection, a timeout or a half answer: worth another try (27 December 2026, Errno 104).
+DROPPED = (OSError, http.client.HTTPException)
 
 
 class CloudKitError(RuntimeError):
@@ -81,19 +86,33 @@ class CloudKit:
                     time.sleep(max(wait, 2 ** attempt * 3))
                     continue
                 raise CloudKitError(f'{op} HTTP {e.code}: {text[:500]}') from None
+            except DROPPED as e:
+                if attempt == retries - 1:
+                    raise CloudKitError(f'{op}: {e}') from None
+                time.sleep(2 ** attempt * 3)
         raise CloudKitError(f'{op}: no answer')
 
-    def upload_asset(self, record_type: str, record_name: str, field: str, data: bytes) -> dict:
-        """Upload one file; returns the asset value for a records/modify call."""
-        res = self.call('assets/upload', {
-            'zoneID': {'zoneName': '_defaultZone'},
-            'tokens': [{'recordType': record_type, 'recordName': record_name, 'fieldName': field}],
-        })
-        url = res['tokens'][0]['url']
-        req = urllib.request.Request(url, data, {'Content-Type': 'application/octet-stream'})
-        self.requests += 1
-        with urllib.request.urlopen(req, timeout=120) as r:
-            return json.load(r)['singleFile']
+    def upload_asset(self, record_type: str, record_name: str, field: str, data: bytes, retries: int = 4) -> dict:
+        """Upload one file; returns the asset value for a records/modify call. Every try asks for a new upload url."""
+        for attempt in range(retries):
+            res = self.call('assets/upload', {
+                'zoneID': {'zoneName': '_defaultZone'},
+                'tokens': [{'recordType': record_type, 'recordName': record_name, 'fieldName': field}],
+            })
+            url = res['tokens'][0]['url']
+            req = urllib.request.Request(url, data, {'Content-Type': 'application/octet-stream'})
+            self.requests += 1
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    return json.load(r)['singleFile']
+            except urllib.error.HTTPError as e:
+                if e.code not in (429, 500, 502, 503, 504) or attempt == retries - 1:
+                    raise CloudKitError(f'upload {record_name}.{field} HTTP {e.code}') from None
+            except DROPPED as e:
+                if attempt == retries - 1:
+                    raise CloudKitError(f'upload {record_name}.{field}: {e}') from None
+            time.sleep(2 ** attempt * 3)
+        raise CloudKitError(f'upload {record_name}.{field}: no answer')
 
     def save(self, records: list[dict]) -> list[dict]:
         """forceReplace a list of {'recordType', 'recordName', 'fields': {name: value}} records (max 200)."""
