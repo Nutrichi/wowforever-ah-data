@@ -1,5 +1,5 @@
 {
- "started": "2026-12-29T08:14:08+01:00",
+ "started": "2026-12-29T09:39:01+01:00",
  "houses": {
   "eu-110": "unchanged",
   "eu-111": "unchanged",
@@ -9,41 +9,13 @@
   "eu-115": "unchanged",
   "eu-116": "unchanged",
   "eu-117": "unchanged",
-  "eu-118": {
-   "listings": 0,
-   "items": 0,
-   "summary_bytes": 168
-  },
-  "eu-119": {
-   "listings": 39882,
-   "items": 8123,
-   "summary_bytes": 81577
-  },
-  "eu-120": {
-   "listings": 23067,
-   "items": 5209,
-   "summary_bytes": 51394
-  },
-  "eu-121": {
-   "listings": 1615,
-   "items": 619,
-   "summary_bytes": 5529
-  },
-  "eu-123": {
-   "listings": 29355,
-   "items": 6028,
-   "summary_bytes": 61192
-  },
-  "eu-124": {
-   "listings": 31597,
-   "items": 6205,
-   "summary_bytes": 62752
-  },
-  "eu-125": {
-   "listings": 1154,
-   "items": 493,
-   "summary_bytes": 4783
-  },
+  "eu-118": "unchanged",
+  "eu-119": "unchanged",
+  "eu-120": "unchanged",
+  "eu-121": "unchanged",
+  "eu-123": "unchanged",
+  "eu-124": "unchanged",
+  "eu-125": "unchanged",
   "us-110": "unchanged",
   "us-111": "unchanged",
   "us-112": "unchanged",
@@ -73,36 +45,31 @@
    "count": 20698
   }
  },
- "site_prices": 7,
+ "site_prices": 0,
  "cloudkit": {
   "development": {
-   "records": 8,
-   "requests": 46
+   "records": 0,
+   "requests": 0
   },
   "production": {
-   "records": 8,
-   "requests": 47
+   "records": 0,
+   "requests": 0
   }
  },
  "alerts": {
   "checked": 0,
-  "hits": 0,
-  "active": 0
+  "hits": 0
  },
  "feedback": {
   "skipped": "checked less than an hour ago"
  },
  "alerts_prod": {
   "checked": 0,
-  "hits": 0,
-  "active": 30
+  "hits": 0
  },
  "feedback_prod": {
-  "records": 1,
-  "new": 0,
-  "issues": 0,
-  "failed": 0
+  "skipped": "checked less than an hour ago"
  },
- "requests": 64,
- "seconds": 141.2
+ "requests": 62,
+ "seconds": 24.3
 }
