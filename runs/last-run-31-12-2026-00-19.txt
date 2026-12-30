@@ -1,0 +1,203 @@
+{
+ "started": "2026-12-31T00:19:48+01:00",
+ "houses": {
+  "eu-110": {
+   "listings": 350935,
+   "items": 32503,
+   "summary_bytes": 372118
+  },
+  "eu-111": {
+   "listings": 390915,
+   "items": 36202,
+   "summary_bytes": 412987
+  },
+  "eu-112": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 165
+  },
+  "eu-113": {
+   "listings": 373153,
+   "items": 34341,
+   "summary_bytes": 393578
+  },
+  "eu-114": {
+   "listings": 370560,
+   "items": 35972,
+   "summary_bytes": 412420
+  },
+  "eu-115": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 163
+  },
+  "eu-116": {
+   "listings": 48535,
+   "items": 6454,
+   "summary_bytes": 66579
+  },
+  "eu-117": {
+   "listings": 67094,
+   "items": 8811,
+   "summary_bytes": 90096
+  },
+  "eu-118": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 169
+  },
+  "eu-119": {
+   "listings": 64302,
+   "items": 10604,
+   "summary_bytes": 108077
+  },
+  "eu-120": {
+   "listings": 38254,
+   "items": 7261,
+   "summary_bytes": 73117
+  },
+  "eu-121": {
+   "listings": 2517,
+   "items": 779,
+   "summary_bytes": 7353
+  },
+  "eu-123": {
+   "listings": 43391,
+   "items": 7706,
+   "summary_bytes": 78770
+  },
+  "eu-124": {
+   "listings": 44423,
+   "items": 7853,
+   "summary_bytes": 79879
+  },
+  "eu-125": {
+   "listings": 1387,
+   "items": 585,
+   "summary_bytes": 5652
+  },
+  "us-110": {
+   "listings": 251788,
+   "items": 29353,
+   "summary_bytes": 330360
+  },
+  "us-111": {
+   "listings": 286173,
+   "items": 30830,
+   "summary_bytes": 345347
+  },
+  "us-112": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 165
+  },
+  "us-113": {
+   "listings": 269203,
+   "items": 31039,
+   "summary_bytes": 346582
+  },
+  "us-114": {
+   "listings": 285868,
+   "items": 31863,
+   "summary_bytes": 358332
+  },
+  "us-115": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 164
+  },
+  "us-116": {
+   "listings": 31444,
+   "items": 4931,
+   "summary_bytes": 50227
+  },
+  "us-117": {
+   "listings": 44394,
+   "items": 6840,
+   "summary_bytes": 67763
+  },
+  "us-118": {
+   "listings": 0,
+   "items": 0,
+   "summary_bytes": 169
+  },
+  "us-119": {
+   "listings": 72450,
+   "items": 12563,
+   "summary_bytes": 128263
+  },
+  "us-120": {
+   "listings": 54572,
+   "items": 9568,
+   "summary_bytes": 95695
+  },
+  "us-121": {
+   "listings": 2685,
+   "items": 920,
+   "summary_bytes": 8560
+  },
+  "us-123": {
+   "listings": 68762,
+   "items": 11362,
+   "summary_bytes": 116895
+  },
+  "us-124": {
+   "listings": 67147,
+   "items": 11620,
+   "summary_bytes": 119516
+  },
+  "us-125": {
+   "listings": 3197,
+   "items": 1050,
+   "summary_bytes": 10304
+  }
+ },
+ "errors": [],
+ "items": {
+  "count": 20706,
+  "version": "1.60.1_70399",
+  "lookups": 0,
+  "unknown": 375,
+  "bonus": 130,
+  "bonus_unknown": 0,
+  "icons": {
+   "lookups": 0,
+   "count": 20698
+  }
+ },
+ "site_prices": 30,
+ "cloudkit": {
+  "development": {
+   "records": 31,
+   "requests": 188
+  },
+  "production": {
+   "records": 31,
+   "requests": 188
+  }
+ },
+ "alerts": {
+  "checked": 0,
+  "hits": 0,
+  "active": 0
+ },
+ "feedback": {
+  "records": 0,
+  "new": 0,
+  "issues": 0,
+  "failed": 0
+ },
+ "alerts_prod": {
+  "checked": 30,
+  "hits": 0,
+  "active": 30
+ },
+ "feedback_prod": {
+  "records": 1,
+  "new": 0,
+  "issues": 0,
+  "failed": 0
+ },
+ "requests": 62,
+ "seconds": 1211.4
+}
