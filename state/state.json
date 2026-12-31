@@ -2,27 +2,27 @@
  "alerts": {},
  "feedback": {
   "done": [],
-  "last": 1798677523
+  "last": 1798680999
  },
  "hits_cleaned": 20818,
  "houses": {
   "eu-110": {
-   "auctions": "Thu, 31 Dec 2026 00:15:58 GMT",
-   "ck_rev": 673,
-   "commodities": "Thu, 31 Dec 2026 00:15:58 GMT",
-   "items": 32387,
-   "listings": 343783,
-   "rev": 673,
-   "ts": 1798675200
+   "auctions": "Thu, 31 Dec 2026 01:15:47 GMT",
+   "ck_rev": 674,
+   "commodities": "Thu, 31 Dec 2026 01:15:47 GMT",
+   "items": 32139,
+   "listings": 332984,
+   "rev": 674,
+   "ts": 1798678800
   },
   "eu-111": {
-   "auctions": "Thu, 31 Dec 2026 00:16:02 GMT",
-   "ck_rev": 673,
-   "commodities": "Thu, 31 Dec 2026 00:16:02 GMT",
-   "items": 36351,
-   "listings": 386150,
-   "rev": 673,
-   "ts": 1798675200
+   "auctions": "Thu, 31 Dec 2026 01:15:50 GMT",
+   "ck_rev": 674,
+   "commodities": "Thu, 31 Dec 2026 01:15:50 GMT",
+   "items": 35860,
+   "listings": 370795,
+   "rev": 674,
+   "ts": 1798678800
   },
   "eu-112": {
    "auctions": "Thu, 31 Dec 2026 01:15:29 GMT",
@@ -34,22 +34,22 @@
    "ts": 1798678800
   },
   "eu-113": {
-   "auctions": "Thu, 31 Dec 2026 00:16:01 GMT",
-   "ck_rev": 673,
-   "commodities": "Thu, 31 Dec 2026 00:16:01 GMT",
-   "items": 34198,
-   "listings": 376487,
-   "rev": 673,
-   "ts": 1798675200
+   "auctions": "Thu, 31 Dec 2026 01:15:49 GMT",
+   "ck_rev": 674,
+   "commodities": "Thu, 31 Dec 2026 01:15:49 GMT",
+   "items": 33528,
+   "listings": 362049,
+   "rev": 674,
+   "ts": 1798678800
   },
   "eu-114": {
-   "auctions": "Thu, 31 Dec 2026 00:16:00 GMT",
-   "ck_rev": 673,
-   "commodities": "Thu, 31 Dec 2026 00:16:00 GMT",
-   "items": 35750,
-   "listings": 371317,
-   "rev": 673,
-   "ts": 1798675200
+   "auctions": "Thu, 31 Dec 2026 01:15:48 GMT",
+   "ck_rev": 674,
+   "commodities": "Thu, 31 Dec 2026 01:15:48 GMT",
+   "items": 35130,
+   "listings": 351849,
+   "rev": 674,
+   "ts": 1798678800
   },
   "eu-115": {
    "auctions": "Thu, 31 Dec 2026 01:15:29 GMT",
@@ -292,7 +292,7 @@
    },
    "135094CF-9876-4131-B09C-BF54BF066D77": {
     "last": 1798670934,
-    "on": true
+    "on": false
    },
    "179B472D-BA58-44E7-A154-A7FD7D52F50C": {
     "last": 1797562087,
@@ -351,8 +351,8 @@
     "on": true
    },
    "8219C48E-1796-4080-B8BD-48F5B6F5A09B": {
-    "last": 1798667682,
-    "on": false
+    "last": 1798681151,
+    "on": true
    },
    "85D6C48D-D1E3-47ED-91FE-378585C3CE88": {
     "last": 0,
@@ -396,7 +396,7 @@
    },
    "EA08C67C-1F1D-4B98-A636-AD05F69C5DBB": {
     "last": 1798677856,
-    "on": true
+    "on": false
    },
    "F48A7644-02FA-4EAC-B366-B89DB9385C56": {
     "last": 1797554640,
@@ -415,11 +415,11 @@
   },
   "hits_cleaned": 20818,
   "houses": {
-   "eu-110": 673,
-   "eu-111": 673,
+   "eu-110": 674,
+   "eu-111": 674,
    "eu-112": 674,
-   "eu-113": 673,
-   "eu-114": 673,
+   "eu-113": 674,
+   "eu-114": 674,
    "eu-115": 674,
    "eu-116": 674,
    "eu-117": 674,
