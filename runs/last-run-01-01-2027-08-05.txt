@@ -1,5 +1,5 @@
 {
- "started": "2027-01-01T07:50:37+01:00",
+ "started": "2027-01-01T08:05:44+01:00",
  "houses": {
   "eu-110": "unchanged",
   "eu-111": "unchanged",
@@ -71,5 +71,5 @@
   "skipped": "checked less than an hour ago"
  },
  "requests": 62,
- "seconds": 24.7
+ "seconds": 25.0
 }
