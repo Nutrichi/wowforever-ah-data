@@ -1,5 +1,5 @@
 {
- "started": "2027-01-01T09:50:11+01:00",
+ "started": "2027-01-01T10:05:22+01:00",
  "houses": {
   "eu-110": "unchanged",
   "eu-111": "unchanged",
@@ -53,7 +53,7 @@
   },
   "production": {
    "records": 0,
-   "requests": 1
+   "requests": 0
   }
  },
  "alerts": {
@@ -68,11 +68,8 @@
   "hits": 0
  },
  "feedback_prod": {
-  "records": 1,
-  "new": 0,
-  "issues": 0,
-  "failed": 0
+  "skipped": "checked less than an hour ago"
  },
- "requests": 63,
- "seconds": 26.4
+ "requests": 62,
+ "seconds": 25.4
 }
